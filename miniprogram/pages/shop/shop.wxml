@@ -1,0 +1,38 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <view class="card shop-header">
+    <view class="shop-header-title">皮肤商店</view>
+    <view class="shop-header-sub">用签到攒下的 TT Coin，给天天英语换一身新造型</view>
+    <view class="shop-header-coins">🪙 <text class="numeric">{{coins}}</text></view>
+  </view>
+
+  <view class="skin-list">
+    <view
+      wx:for="{{skins}}"
+      wx:key="id"
+      class="card skin-card {{item.equipped ? 'skin-card-active' : ''}}"
+      data-skin="{{item}}"
+      bindtap="onTapSkin"
+    >
+      <view class="skin-swatch">
+        <view class="swatch-block" style="background:{{item.tokens.bg}};"></view>
+        <view class="swatch-block" style="background:{{item.tokens.accent}};"></view>
+        <view class="swatch-block" style="background:{{item.tokens.gold}};"></view>
+      </view>
+      <view class="skin-info">
+        <view class="skin-name">{{item.emoji}} {{item.name}}</view>
+        <view class="skin-desc">{{item.desc}}</view>
+      </view>
+      <view class="skin-status">
+        <block wx:if="{{item.equipped}}">
+          <view class="tag">使用中</view>
+        </block>
+        <block wx:elif="{{item.owned}}">
+          <view class="btn-secondary skin-btn">装扮</view>
+        </block>
+        <block wx:else>
+          <view class="btn-primary skin-btn">🪙 {{item.price}}</view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>

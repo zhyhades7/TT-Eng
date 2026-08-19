@@ -1,0 +1,27 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <view class="card summary-card">
+    <view class="summary-num">{{list.length}}</view>
+    <view class="summary-label">个生词 · 已掌握 {{masteredCount}} 个</view>
+    <view class="btn-primary review-btn" bindtap="onGoReview">去复习中心</view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty-tip">
+    还没有收集到生词，去完成一次冒险试试吧 ✨
+  </view>
+
+  <view wx:for="{{list}}" wx:key="word" class="card vocab-row">
+    <view class="vocab-row-main">
+      <view class="vocab-row-word">
+        {{item.word}}
+        <text wx:if="{{item.mastered}}" class="tag mastered-tag">已掌握</text>
+      </view>
+      <view class="vocab-row-phonetic">{{item.phonetic}}</view>
+      <view class="vocab-row-zh">{{item.zh}}</view>
+      <view class="vocab-row-example">"{{item.example}}"</view>
+    </view>
+    <view class="vocab-row-actions">
+      <view class="icon-btn" data-word="{{item.word}}" bindtap="onPlay">🔊</view>
+      <view class="icon-btn" data-word="{{item.word}}" bindtap="onDelete">🗑️</view>
+    </view>
+  </view>
+</view>

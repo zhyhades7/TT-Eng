@@ -1,0 +1,155 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <view class="hero card">
+    <view class="hero-title">天天英语 TT-ENG</view>
+    <view class="hero-sub">在恰好比你高一点点的英语里，展开一场只属于你的冒险</view>
+  </view>
+
+  <view class="passport-card passport-card-compact card">
+    <view class="passport-row">
+      <view class="passport-item">
+        <text class="passport-icon">🔥</text>
+        <text class="passport-label">连续学习</text>
+        <text class="passport-value numeric">{{stats.streakDays}}</text>
+        <text class="passport-label">天</text>
+      </view>
+      <view class="passport-divider"></view>
+      <view class="passport-item">
+        <text class="passport-icon">🪙</text>
+        <text class="passport-label">TT Coin</text>
+        <text class="passport-value numeric">{{stats.coins}}</text>
+      </view>
+      <view class="{{checkedInToday ? 'btn-disabled' : 'btn-primary'}} checkin-btn-compact" bindtap="onCheckIn">
+        {{checkedInToday ? '已签到' : '签到'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">选一个难度</view>
+  <view class="level-cat-row">
+    <view
+      wx:for="{{levelCategories}}"
+      wx:key="id"
+      class="level-cat-item {{selectedCategoryId === item.id ? 'level-cat-active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onToggleCategory"
+    >
+      <text class="level-cat-label">{{item.label}}</text>
+      <text wx:if="{{item.subLevels}}" class="level-cat-arrow">{{openCategoryId === item.id ? '▲' : '▼'}}</text>
+    </view>
+  </view>
+
+  <view class="level-current-tip">当前难度：<text class="hint-badge">{{selectedLevelDisplay}}</text></view>
+
+  <view wx:if="{{openCategoryId}}" class="card level-dropdown">
+    <view
+      wx:for="{{openSubLevels}}"
+      wx:key="id"
+      class="level-sub-item {{selectedLevel === item.id ? 'level-sub-active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onSelectSubLevel"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="section-title">选一个冒险主题</view>
+  <view class="theme-grid">
+    <view
+      wx:for="{{themes}}"
+      wx:key="id"
+      class="theme-item {{selectedId === item.id ? 'theme-item-active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onSelectTheme"
+    >
+      <view class="theme-emoji">{{item.emoji}}</view>
+      <view class="theme-label">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{selectedId === 'custom'}}" class="custom-input-wrap card">
+    <input
+      class="custom-input"
+      placeholder="例如：一只会说话的猫、被困在游戏里……"
+      value="{{customTheme}}"
+      bindinput="onCustomInput"
+    />
+  </view>
+
+  <view class="btn-primary start-btn" bindtap="onStart">开始冒险</view>
+
+  <block wx:if="{{latestUnlock}}">
+    <view class="section-title">最新成就</view>
+    <view class="card latest-badge-card">
+      <view class="medallion medallion-large medallion-owned latest-badge-medallion">{{latestUnlock.tierEmoji}}</view>
+      <view class="latest-badge-info">
+        <view class="latest-badge-title">{{latestUnlock.icon}} {{latestUnlock.trackName}}</view>
+        <view class="latest-badge-tier">已达成「{{latestUnlock.tierName}}」段位</view>
+      </view>
+      <view class="latest-badge-arrow" bindtap="onGoHall">查看 →</view>
+    </view>
+  </block>
+
+  <view class="section-title">我的学习数据</view>
+  <view class="stats-grid">
+    <view class="stat-item card">
+      <view class="stat-icon">📖</view>
+      <view class="stat-num numeric">{{stats.totalWordsRead}}</view>
+      <view class="stat-label">累计阅读(词)</view>
+    </view>
+    <view class="stat-item card">
+      <view class="stat-icon">🏆</view>
+      <view class="stat-num numeric">{{stats.storiesCompleted}}</view>
+      <view class="stat-label">完成故事</view>
+    </view>
+    <view class="stat-item card">
+      <view class="stat-icon">🎯</view>
+      <view class="stat-num numeric">{{masteredCount}}</view>
+      <view class="stat-label">已掌握</view>
+    </view>
+    <view class="stat-item card" bindtap="onGoReview">
+      <view class="stat-icon">🔁</view>
+      <view class="stat-num numeric">{{dueCount}}</view>
+      <view class="stat-label">待复习 →</view>
+    </view>
+    <view class="stat-item card" bindtap="onGoVocab">
+      <view class="stat-icon">📚</view>
+      <view class="stat-num numeric">{{vocabCount}}</view>
+      <view class="stat-label">生词本 →</view>
+    </view>
+    <view class="stat-item card" bindtap="onGoHall">
+      <view class="stat-icon">🎖️</view>
+      <view class="stat-num numeric">{{badgeProgress.owned}}/{{badgeProgress.total}}</view>
+      <view class="stat-label">勋章 →</view>
+    </view>
+  </view>
+
+  <view class="shop-entry card" bindtap="onGoShop">
+    <view class="shop-entry-icon">🎨</view>
+    <view class="shop-entry-text">
+      <view class="shop-entry-title">皮肤商店</view>
+      <view class="shop-entry-sub">用 TT Coin 换一套新造型</view>
+    </view>
+    <view class="shop-entry-arrow">→</view>
+  </view>
+
+  <view class="shop-entry card" bindtap="onGoSettings">
+    <view class="shop-entry-icon">🔑</view>
+    <view class="shop-entry-text">
+      <view class="shop-entry-title">我的 API Key</view>
+      <view class="shop-entry-sub">填自己的 Key，解锁真实 AI 剧情</view>
+    </view>
+    <view class="shop-entry-arrow">→</view>
+  </view>
+
+  <view wx:if="{{newBadges.length > 0}}" class="vocab-mask" bindtap="onCloseBadge">
+    <view class="badge-reveal-popup card badge-reveal-pop-in" catchtap="noop">
+      <view class="badge-reveal-label">🎖️ 段位提升 x{{newBadges.length}}</view>
+      <view class="badge-reveal-list">
+        <view wx:for="{{newBadges}}" wx:key="key" class="badge-reveal-item">
+          <view class="medallion medallion-large medallion-owned">{{item.tierEmoji}}</view>
+          <view class="badge-reveal-name">{{item.trackName}}</view>
+          <view class="badge-reveal-desc">达成「{{item.tierName}}」段位</view>
+        </view>
+      </view>
+      <view class="btn-primary badge-reveal-btn" bindtap="onCloseBadge">收下</view>
+    </view>
+  </view>
+</view>

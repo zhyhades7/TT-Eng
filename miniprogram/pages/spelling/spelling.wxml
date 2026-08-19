@@ -1,0 +1,48 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <block wx:if="{{!finished}}">
+    <view class="progress-text">{{reviewedCount}} / {{totalToReview}}</view>
+
+    <view class="card prompt-card">
+      <view class="prompt-zh">{{current.zh}}</view>
+      <view class="prompt-phonetic">{{current.phonetic}}</view>
+      <view class="btn-secondary audio-btn" catchtap="onPlayAudio">🔊 听发音</view>
+    </view>
+
+    <view class="card input-card">
+      <input
+        class="spelling-input {{checked ? (isCorrect ? 'spelling-input-correct' : 'spelling-input-wrong') : ''}}"
+        placeholder="拼写这个单词"
+        value="{{inputValue}}"
+        disabled="{{checked}}"
+        bindinput="onInput"
+        bindconfirm="onCheck"
+      />
+      <view wx:if="{{checked}}" class="spelling-feedback">
+        <block wx:if="{{isCorrect}}">✅ 拼对了！</block>
+        <block wx:else>❌ 正确拼写是 <text class="spelling-answer">{{current.word}}</text></block>
+      </view>
+    </view>
+
+    <view wx:if="{{!checked}}" class="btn-primary spelling-action-btn" bindtap="onCheck">检查</view>
+    <view wx:else class="btn-primary spelling-action-btn" bindtap="onNext">下一个</view>
+  </block>
+
+  <block wx:else>
+    <view class="card finish-card">
+      <view class="finish-title">🎉 拼写练习完成</view>
+      <view class="finish-stats">这一轮拼写了 {{reviewedCount}} 个单词，答对 {{correctCount}} 个</view>
+
+      <view wx:if="{{newBadges.length > 0}}" class="finish-badges">
+        <view class="finish-badges-label">🎖️ 段位提升 {{newBadges.length}} 次</view>
+        <view class="badge-reveal-list">
+          <view wx:for="{{newBadges}}" wx:key="key" class="badge-reveal-item">
+            <view class="medallion medallion-large medallion-owned">{{item.tierEmoji}}</view>
+            <view class="badge-reveal-name">{{item.trackName}} · {{item.tierName}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="btn-primary finish-btn" bindtap="onBackToReview">返回复习中心</view>
+    </view>
+  </block>
+</view>

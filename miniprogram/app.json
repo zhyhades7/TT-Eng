@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/story/story",
+    "pages/vocab/vocab",
+    "pages/review/review",
+    "pages/flashcard/flashcard",
+    "pages/spelling/spelling",
+    "pages/fillblank/fillblank",
+    "pages/hall/hall",
+    "pages/shop/shop",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#8C5A3C",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "天天英语",
+    "backgroundColor": "#F5EEDD",
+    "backgroundTextStyle": "dark"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

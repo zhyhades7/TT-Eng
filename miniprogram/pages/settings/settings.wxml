@@ -1,0 +1,35 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <view class="card intro-card">
+    <view class="intro-title">🔑 我的 API Key</view>
+    <view class="intro-desc">填上你自己的 DeepSeek API Key，就能解锁「真实 AI 实时生成剧情」，每次故事都不一样。不填也没关系，会自动用内置的离线体验故事。</view>
+    <view class="intro-desc intro-desc-muted">Key 只存在你自己手机本地，不会上传到任何第三方，也不会被其他用户看到。</view>
+  </view>
+
+  <block wx:if="{{hasKey}}">
+    <view class="card key-status-card">
+      <view class="key-status-label">当前已设置</view>
+      <view class="key-status-value numeric">{{maskedKey}}</view>
+      <view class="btn-secondary key-clear-btn" bindtap="onClear">清除这个 Key</view>
+    </view>
+  </block>
+
+  <view class="section-title">{{hasKey ? '更换 Key' : '粘贴你的 Key'}}</view>
+  <view class="card input-card">
+    <input
+      class="key-input"
+      placeholder="sk-xxxxxxxxxxxxxxxx"
+      password="{{true}}"
+      value="{{inputValue}}"
+      bindinput="onInput"
+    />
+  </view>
+  <view class="btn-primary save-btn" bindtap="onSave">保存</view>
+
+  <view class="card help-card">
+    <view class="help-title">还没有 Key？</view>
+    <view class="help-step">1. 打开浏览器，访问 platform.deepseek.com</view>
+    <view class="help-step">2. 注册账号（可以用手机号），完成实名</view>
+    <view class="help-step">3. 进「API keys」页面，创建一个新的 Key</view>
+    <view class="help-step">4. 充值几块钱就够用很久了，复制 Key 粘贴回这里</view>
+  </view>
+</view>

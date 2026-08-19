@@ -1,0 +1,89 @@
+.page {
+  padding: 28rpx;
+  padding-bottom: 60rpx;
+}
+
+.progress-text {
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.sentence-card {
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.sentence-text {
+  font-size: 32rpx;
+  line-height: 1.7;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sentence-hint {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+}
+
+.choice-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.choice-btn {
+  box-sizing: border-box;
+  width: calc((100% - 16rpx) / 2);
+  text-align: center;
+  padding: 24rpx 12rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2rpx solid var(--border);
+  border-radius: 18rpx;
+}
+
+.choice-correct {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.choice-wrong {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.spelling-action-btn {
+  margin-top: 8rpx;
+}
+
+.empty-panel {
+  text-align: center;
+  padding: 64rpx 32rpx;
+  margin-top: 60rpx;
+}
+
+.empty-icon {
+  font-size: 60rpx;
+}
+
+.empty-title {
+  margin-top: 20rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}

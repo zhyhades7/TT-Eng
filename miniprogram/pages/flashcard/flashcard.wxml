@@ -1,0 +1,43 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <block wx:if="{{!finished}}">
+    <view class="progress-text">{{reviewedCount}} / {{totalToReview}}</view>
+
+    <view class="card flip-card" bindtap="onFlip">
+      <block wx:if="{{!flipped}}">
+        <view class="front-word">{{current.word}}</view>
+        <view class="front-phonetic">{{current.phonetic}}</view>
+        <view class="tap-tip">轻触卡片查看释义</view>
+      </block>
+      <block wx:else>
+        <view class="back-zh">{{current.zh}}</view>
+        <view class="back-example">"{{current.example}}"</view>
+      </block>
+    </view>
+
+    <view class="btn-secondary audio-btn" catchtap="onPlayAudio">🔊 播放发音</view>
+
+    <view class="action-row">
+      <view class="btn-secondary action-btn" bindtap="onDontKnow">🔁 还不熟</view>
+      <view class="btn-primary action-btn" bindtap="onKnow">✅ 认识</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card finish-card">
+      <view class="finish-title">🎉 复习完成</view>
+      <view class="finish-stats">这一轮复习了 {{reviewedCount}} 个单词，答对 {{correctCount}} 个</view>
+
+      <view wx:if="{{newBadges.length > 0}}" class="finish-badges">
+        <view class="finish-badges-label">🎖️ 段位提升 {{newBadges.length}} 次</view>
+        <view class="badge-reveal-list">
+          <view wx:for="{{newBadges}}" wx:key="key" class="badge-reveal-item">
+            <view class="medallion medallion-large medallion-owned">{{item.tierEmoji}}</view>
+            <view class="badge-reveal-name">{{item.trackName}} · {{item.tierName}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="btn-primary finish-btn" bindtap="onBackToVocab">返回词汇本</view>
+    </view>
+  </block>
+</view>

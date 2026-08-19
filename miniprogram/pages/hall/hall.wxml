@@ -1,0 +1,54 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <view class="card summary-card">
+    <view class="summary-title">荣誉殿堂</view>
+    <view class="summary-sub">已点亮 {{ownedCount}} / {{totalCount}} 个段位</view>
+    <view class="progress-track summary-track">
+      <view class="progress-fill" style="width: {{totalCount ? (ownedCount / totalCount * 100) : 0}}%;"></view>
+    </view>
+  </view>
+
+  <view class="track-list">
+    <view
+      wx:for="{{tracks}}"
+      wx:key="id"
+      class="card track-row"
+      data-track="{{item}}"
+      bindtap="onTapTrack"
+    >
+      <view class="medallion medallion-large {{item.tierIndex >= 0 ? 'medallion-owned' : 'medallion-locked'}}">
+        {{item.tierIndex >= 0 ? item.tierEmoji : item.icon}}
+      </view>
+      <view class="track-row-main">
+        <view class="track-row-top">
+          <view class="track-row-name">{{item.icon}} {{item.name}}</view>
+          <view class="track-row-tier">{{item.tierName}}</view>
+        </view>
+        <view class="track-row-count numeric">
+          {{item.current}}{{item.unit}}
+          <text wx:if="{{!item.isMaxTier}}"> / 下一段位 {{item.nextTierName}} 需 {{item.nextTarget}}{{item.unit}}</text>
+          <text wx:else> · 已满段</text>
+        </view>
+        <view class="progress-track track-row-track">
+          <view class="progress-fill" style="width: {{item.progressPct}}%;"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTrack}}" class="vocab-mask" bindtap="onCloseTrack">
+    <view class="card track-popup" catchtap="noop">
+      <view class="track-popup-title">{{activeTrack.icon}} {{activeTrack.name}}</view>
+      <view class="track-ladder">
+        <view wx:for="{{activeTrack.ladder}}" wx:key="name" class="ladder-item {{item.reached ? 'ladder-item-reached' : ''}}">
+          <view class="medallion ladder-medallion {{item.reached ? 'medallion-owned' : 'medallion-locked'}}">{{item.emoji}}</view>
+          <view class="ladder-item-info">
+            <view class="ladder-item-name">{{item.name}}</view>
+            <view class="ladder-item-target numeric">{{item.target}}{{activeTrack.unit}}</view>
+          </view>
+          <view wx:if="{{item.reached}}" class="ladder-item-date">{{item.dateText}}</view>
+        </view>
+      </view>
+      <view class="btn-primary track-popup-btn" bindtap="onCloseTrack">好的</view>
+    </view>
+  </view>
+</view>

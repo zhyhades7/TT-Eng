@@ -1,0 +1,90 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <view class="mood-banner" style="background: {{moodGradient}}">
+    <view class="mood-theme">{{theme}}</view>
+    <view wx:if="{{usedFallback}}" class="fallback-tag">离线体验内容 · 配置 API Key 后开启真实 AI 剧情</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-text">故事生成中…</view>
+  </view>
+
+  <view wx:if="{{errorMsg}}" class="card error-card">
+    <view class="error-text">{{errorMsg}}</view>
+    <view class="error-hint">请确认后端已启动（server 目录下 npm start），并在开发者工具「详情-本地设置」勾选「不校验合法域名」。</view>
+    <view class="btn-secondary" bindtap="onRetry">重试</view>
+  </view>
+
+  <block wx:if="{{!loading && !errorMsg}}">
+    <view class="story-card card">
+      <view wx:for="{{paragraphs}}" wx:key="key" class="paragraph">
+        <block wx:for="{{item.tokens}}" wx:for-item="token" wx:key="key">
+          <text
+            class="{{token.isVocab ? 'vocab-word' : ''}}"
+            data-vocab="{{token.vocab}}"
+            bindtap="{{token.isVocab ? 'onTapVocab' : ''}}"
+          >{{token.text}}</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="hint-row">
+      <view class="hint-toggle-btn" bindtap="onToggleHint">{{showHint ? '收起提示' : '💡 剧情提示'}}</view>
+    </view>
+    <view wx:if="{{showHint}}" class="card hint-card">{{hint_zh}}</view>
+
+    <block wx:if="{{!isEnding}}">
+      <view class="section-title">你会怎么做？</view>
+      <view class="choices">
+        <view
+          wx:for="{{choices}}"
+          wx:key="id"
+          class="choice-item"
+          data-id="{{item.id}}"
+          data-text="{{item.text_en}}"
+          bindtap="onChoice"
+        >
+          <view class="choice-en">{{item.text_en}}</view>
+          <view class="choice-zh">{{item.text_zh}}</view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="card end-card">
+        <view class="end-title">🎉 冒险完结</view>
+        <view class="end-stats">本次读了 {{endStats.scenesRead}} 个场景，学习了 {{endStats.newWords}} 个新单词</view>
+        <view class="btn-primary end-btn" bindtap="onGoVocab">查看词汇本</view>
+        <view class="btn-secondary end-btn" bindtap="onRestart">再来一次这个主题</view>
+        <view class="btn-secondary end-btn" bindtap="onBackHome">返回首页</view>
+      </view>
+    </block>
+  </block>
+
+  <view wx:if="{{activeVocab}}" class="vocab-mask" bindtap="onCloseVocab">
+    <view class="vocab-popup card" catchtap="noop">
+      <view class="vocab-word-title">{{activeVocab.word}}</view>
+      <view class="vocab-phonetic">{{activeVocab.phonetic}}</view>
+      <view class="vocab-zh">{{activeVocab.zh}}</view>
+      <view class="vocab-example">"{{activeVocab.example}}"</view>
+      <view class="vocab-actions">
+        <view class="btn-secondary vocab-action-btn" bindtap="onPlayVocabAudio">🔊 发音</view>
+        <view class="btn-primary vocab-action-btn" bindtap="onCloseVocab">好的</view>
+      </view>
+      <view class="vocab-note">已自动加入词汇本</view>
+    </view>
+  </view>
+
+  <view wx:if="{{newBadges.length > 0}}" class="vocab-mask" bindtap="onCloseBadge">
+    <view class="badge-reveal-popup card badge-reveal-pop-in" catchtap="noop">
+      <view class="badge-reveal-label">🎖️ 段位提升 x{{newBadges.length}}</view>
+      <view class="badge-reveal-list">
+        <view wx:for="{{newBadges}}" wx:key="key" class="badge-reveal-item">
+          <view class="medallion medallion-large medallion-owned">{{item.tierEmoji}}</view>
+          <view class="badge-reveal-name">{{item.trackName}}</view>
+          <view class="badge-reveal-desc">达成「{{item.tierName}}」段位</view>
+        </view>
+      </view>
+      <view class="btn-primary badge-reveal-btn" bindtap="onCloseBadge">收下</view>
+    </view>
+  </view>
+</view>

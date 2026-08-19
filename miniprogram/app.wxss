@@ -1,0 +1,296 @@
+/* 全局默认 token（парchment 皮肤的值），页面用内联 style 挂 var 覆盖后即可整体换肤 */
+page {
+  --bg: #F5EEDD;
+  --paper: #FBF6EA;
+  --paper-deep: #F0E4C8;
+  --ink: #3E3226;
+  --ink-soft: #8A7860;
+  --ink-faint: #B0A18C;
+  --accent: #C1652E;
+  --accent-deep: #8C4A24;
+  --accent-soft: rgba(193, 101, 46, 0.20);
+  --gold: #C89B3C;
+  --gold-soft: rgba(200, 155, 60, 0.20);
+  --teal: #3E7C74;
+  --teal-soft: rgba(62, 124, 116, 0.16);
+  --border: rgba(62, 50, 38, 0.14);
+  --shadow: rgba(62, 50, 38, 0.14);
+  --glass: rgba(251, 246, 234, 0.62);
+
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+/* 背景里几团饱和的光晕，层层叠叠铺满，毛玻璃卡片浮在上面才够"华丽" */
+.theme-root {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(640rpx 640rpx at 0% 0%, var(--accent-soft), transparent 62%),
+    radial-gradient(680rpx 680rpx at 100% 18%, var(--teal-soft), transparent 60%),
+    radial-gradient(620rpx 620rpx at 92% 70%, var(--gold-soft), transparent 62%),
+    radial-gradient(600rpx 600rpx at 0% 92%, var(--accent-soft), transparent 62%),
+    radial-gradient(500rpx 500rpx at 55% 45%, var(--gold-soft), transparent 70%);
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+/* 毛玻璃卡片：半透明底 + 模糊 + 渐变描边光 + 双层辉光阴影，backdrop-filter 不支持时退化成普通半透明卡片 */
+.card {
+  box-sizing: border-box;
+  background: var(--glass);
+  border-radius: 28rpx;
+  padding: 28rpx;
+  box-shadow:
+    0 4rpx 10rpx var(--shadow),
+    0 20rpx 48rpx var(--accent-soft),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.45);
+  border: 2rpx solid var(--border);
+  backdrop-filter: blur(28rpx);
+  -webkit-backdrop-filter: blur(28rpx);
+}
+
+@keyframes tt-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 4rpx 10rpx var(--shadow), 0 10rpx 26rpx var(--accent-soft);
+  }
+  50% {
+    box-shadow: 0 6rpx 16rpx var(--shadow), 0 18rpx 44rpx var(--accent-soft);
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--accent), var(--gold) 55%, var(--accent-deep));
+  color: #FFF9EF;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 20rpx 0;
+  text-align: center;
+  letter-spacing: 2rpx;
+  animation: tt-glow-pulse 2.6s ease-in-out infinite;
+}
+
+.btn-secondary {
+  background: var(--glass);
+  color: var(--accent-deep);
+  border: 2rpx solid var(--accent);
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  padding: 18rpx 0;
+  text-align: center;
+  backdrop-filter: blur(16rpx);
+  -webkit-backdrop-filter: blur(16rpx);
+}
+
+.btn-disabled {
+  background: var(--paper-deep);
+  color: var(--ink-faint);
+  border: 2rpx solid var(--border);
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  padding: 18rpx 0;
+  text-align: center;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 22rpx;
+  border-radius: 20rpx;
+  padding: 4rpx 16rpx;
+}
+
+.hint-badge {
+  display: inline-block;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 22rpx;
+  border-radius: 20rpx;
+  padding: 4rpx 16rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 32rpx 4rpx 20rpx;
+  padding-left: 18rpx;
+  letter-spacing: 1rpx;
+  border-left: 8rpx solid var(--accent);
+  box-shadow: -2rpx 0 12rpx 0 var(--accent-soft);
+}
+
+/* 勋章徽章：圆形奖章，已解锁彩色实心，未解锁描边灰底问号 */
+.medallion {
+  width: 108rpx;
+  height: 108rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  flex-shrink: 0;
+}
+
+@keyframes tt-medal-glow {
+  0%, 100% {
+    box-shadow: 0 4rpx 16rpx var(--accent-soft), inset 0 0 0 3rpx rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 10rpx 32rpx var(--accent-soft), inset 0 0 0 3rpx rgba(255, 255, 255, 0.65);
+  }
+}
+
+.medallion-owned {
+  background: linear-gradient(150deg, var(--gold), var(--accent));
+  animation: tt-medal-glow 2.4s ease-in-out infinite;
+}
+
+.medallion-locked {
+  background: var(--paper-deep);
+  border: 3rpx dashed var(--border);
+  opacity: 0.55;
+}
+
+.medallion-large {
+  width: 128rpx;
+  height: 128rpx;
+  font-size: 56rpx;
+}
+
+.medallion-xl {
+  width: 168rpx;
+  height: 168rpx;
+  font-size: 76rpx;
+  margin: 0 auto;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+  font-family: 'DIN Alternate', 'SF Mono', 'Menlo', 'Consolas', monospace;
+}
+
+/* 半透明遮罩层：勋章弹层、词汇卡片弹层等共用 */
+.vocab-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+/* "获得新勋章"弹层，story/flashcard/home 几个触发点共用 */
+.badge-reveal-popup {
+  width: 560rpx;
+  text-align: center;
+  padding: 48rpx 40rpx;
+  border-radius: 24rpx;
+}
+
+@keyframes tt-pop-in {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.badge-reveal-pop-in {
+  animation: tt-pop-in 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.badge-reveal-btn {
+  margin-top: 28rpx;
+}
+
+.badge-reveal-label {
+  font-size: 24rpx;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.badge-reveal-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24rpx;
+  margin-top: 24rpx;
+}
+
+.badge-reveal-item {
+  width: 200rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.badge-reveal-name {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+.badge-reveal-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* 复习类页面（闪卡/拼写/选词填空）的完成结算屏，三个模式共用 */
+.finish-card {
+  text-align: center;
+  margin-top: 100rpx;
+}
+
+.finish-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.finish-stats {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--ink-soft);
+}
+
+.finish-btn {
+  margin-top: 30rpx;
+}
+
+.finish-badges {
+  margin-top: 32rpx;
+  padding-top: 28rpx;
+  border-top: 2rpx solid var(--border);
+}
+
+.finish-badges-label {
+  font-size: 24rpx;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* 通用进度条：勋章进度、殿堂总进度都用它 */
+.progress-track {
+  height: 12rpx;
+  border-radius: 8rpx;
+  background: var(--paper-deep);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--accent));
+  border-radius: 8rpx;
+}

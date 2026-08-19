@@ -1,0 +1,85 @@
+.page {
+  padding: 28rpx;
+  padding-bottom: 60rpx;
+}
+
+.summary-card {
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.summary-num {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.summary-label {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+}
+
+.review-btn {
+  margin-top: 24rpx;
+}
+
+.empty-tip {
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 26rpx;
+  padding: 80rpx 0;
+}
+
+.vocab-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.vocab-row-main {
+  flex: 1;
+}
+
+.vocab-row-word {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mastered-tag {
+  margin-left: 12rpx;
+  vertical-align: middle;
+}
+
+.vocab-row-phonetic {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--ink-soft);
+}
+
+.vocab-row-zh {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: var(--ink);
+}
+
+.vocab-row-example {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.vocab-row-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-left: 20rpx;
+}
+
+.icon-btn {
+  font-size: 32rpx;
+  text-align: center;
+}

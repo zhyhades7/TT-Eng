@@ -1,0 +1,287 @@
+.page {
+  padding: 28rpx;
+  padding-bottom: 60rpx;
+}
+
+.hero {
+  margin-bottom: 24rpx;
+}
+
+.hero-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--accent-deep);
+  letter-spacing: 1rpx;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* 护照卡（精简版）：连续学习 + TT Coin + 签到，一行放下 */
+.passport-card-compact {
+  margin-bottom: 24rpx;
+  padding: 18rpx 24rpx;
+  background: linear-gradient(160deg, var(--paper), var(--paper-deep));
+}
+
+.passport-row {
+  display: flex;
+  align-items: center;
+}
+
+.passport-item {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.passport-icon {
+  font-size: 26rpx;
+}
+
+.passport-value {
+  margin: 0 6rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.passport-label {
+  font-size: 20rpx;
+  color: var(--ink-soft);
+}
+
+.passport-divider {
+  width: 2rpx;
+  height: 40rpx;
+  background: var(--border);
+  margin: 0 16rpx;
+  flex-shrink: 0;
+}
+
+.checkin-btn-compact {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 12rpx 28rpx;
+  font-size: 24rpx;
+  border-radius: 32rpx;
+}
+
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.stat-item {
+  width: calc((100% - 32rpx) / 3);
+  text-align: center;
+  padding: 20rpx 8rpx;
+}
+
+.stat-icon {
+  font-size: 32rpx;
+}
+
+.stat-num {
+  margin-top: 4rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 20rpx;
+  color: var(--ink-soft);
+  margin-top: 4rpx;
+}
+
+.latest-badge-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+  background: linear-gradient(135deg, var(--gold-soft), var(--accent-soft));
+}
+
+@keyframes tt-badge-scale-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.latest-badge-medallion {
+  animation: tt-medal-glow 2.4s ease-in-out infinite, tt-badge-scale-pulse 1.8s ease-in-out infinite;
+}
+
+.latest-badge-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.latest-badge-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.latest-badge-tier {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.latest-badge-arrow {
+  font-size: 24rpx;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.shop-entry {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.shop-entry-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.shop-entry-text {
+  flex: 1;
+}
+
+.shop-entry-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shop-entry-sub {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--ink-soft);
+}
+
+.shop-entry-arrow {
+  font-size: 32rpx;
+  color: var(--accent);
+}
+
+.level-cat-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.level-cat-item {
+  box-sizing: border-box;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  text-align: center;
+  background: var(--paper);
+  border: 2rpx solid var(--border);
+  border-radius: 40rpx;
+  padding: 16rpx 0;
+  font-size: 24rpx;
+  color: var(--ink);
+}
+
+.level-cat-active {
+  border-color: var(--accent);
+  background: var(--gold-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.level-cat-arrow {
+  font-size: 18rpx;
+}
+
+.level-current-tip {
+  font-size: 24rpx;
+  color: var(--ink-soft);
+  margin-bottom: 16rpx;
+}
+
+.level-dropdown {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-bottom: 24rpx;
+}
+
+.level-sub-item {
+  box-sizing: border-box;
+  min-width: calc((100% - 28rpx) / 3);
+  flex: 1;
+  text-align: center;
+  background: var(--paper);
+  border: 2rpx solid var(--border);
+  border-radius: 32rpx;
+  padding: 14rpx 0;
+  font-size: 24rpx;
+  color: var(--ink);
+}
+
+.level-sub-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.theme-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+  margin-bottom: 20rpx;
+}
+
+.theme-item {
+  box-sizing: border-box;
+  width: calc((100% - 36rpx) / 3);
+  background: var(--paper);
+  border: 2rpx solid var(--border);
+  border-radius: 18rpx;
+  padding: 24rpx 0;
+  text-align: center;
+}
+
+.theme-item-active {
+  border-color: var(--accent);
+  background: var(--gold-soft);
+}
+
+.theme-emoji {
+  font-size: 44rpx;
+}
+
+.theme-label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--ink);
+}
+
+.custom-input-wrap {
+  margin-bottom: 24rpx;
+}
+
+.custom-input {
+  font-size: 28rpx;
+  height: 60rpx;
+  color: var(--ink);
+}
+
+.start-btn {
+  margin-top: 12rpx;
+}

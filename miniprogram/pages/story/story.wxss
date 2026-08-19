@@ -1,0 +1,218 @@
+.page {
+  padding-bottom: 60rpx;
+}
+
+.mood-banner {
+  padding: 40rpx 28rpx 30rpx;
+  color: #fff;
+}
+
+.mood-theme {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.fallback-tag {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  opacity: 0.85;
+}
+
+.loading-wrap {
+  padding: 100rpx 0;
+  text-align: center;
+}
+
+.loading-text {
+  color: var(--accent-deep);
+  font-size: 28rpx;
+}
+
+.error-card {
+  margin: 28rpx;
+}
+
+.error-text {
+  color: var(--accent);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.error-hint {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.error-card .btn-secondary {
+  margin-top: 20rpx;
+}
+
+.story-card {
+  margin: 28rpx;
+}
+
+.paragraph {
+  font-size: 30rpx;
+  line-height: 1.9;
+  color: var(--ink);
+  margin-bottom: 20rpx;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.vocab-word {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 3rpx dashed var(--accent);
+}
+
+.hint-row {
+  padding: 0 28rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hint-toggle-btn {
+  font-size: 24rpx;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border-radius: 20rpx;
+  padding: 8rpx 22rpx;
+}
+
+.hint-card {
+  margin: 16rpx 28rpx 0;
+  font-size: 26rpx;
+  color: var(--ink-soft);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 32rpx 28rpx 16rpx;
+}
+
+.choices {
+  padding: 0 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.choice-item {
+  background: var(--paper);
+  border: 2rpx solid var(--border);
+  border-radius: 18rpx;
+  padding: 22rpx 24rpx;
+}
+
+.choice-en {
+  font-size: 28rpx;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.choice-zh {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--ink-soft);
+}
+
+.end-card {
+  margin: 28rpx;
+  text-align: center;
+}
+
+.end-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.end-stats {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  color: var(--ink-soft);
+}
+
+.end-btn {
+  margin-top: 20rpx;
+}
+
+.vocab-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  z-index: 100;
+}
+
+.vocab-popup {
+  width: 100%;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx;
+}
+
+.vocab-word-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.vocab-phonetic {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+}
+
+.vocab-zh {
+  margin-top: 14rpx;
+  font-size: 30rpx;
+  color: var(--ink);
+}
+
+.vocab-example {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.vocab-actions {
+  margin-top: 28rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+.vocab-action-btn {
+  flex: 1;
+}
+
+.vocab-note {
+  margin-top: 20rpx;
+  font-size: 20rpx;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+/* 冒险完结时的"获得新勋章"弹层（.badge-reveal-* 共用样式在 app.wxss 里） */
+.badge-reveal-popup {
+  width: 560rpx;
+  text-align: center;
+  padding: 48rpx 40rpx;
+  margin: 0 auto 48rpx;
+  border-radius: 24rpx;
+}
+
+.badge-reveal-btn {
+  margin-top: 28rpx;
+}

@@ -1,0 +1,81 @@
+.page {
+  padding: 28rpx;
+  padding-bottom: 60rpx;
+}
+
+.intro-card {
+  margin-bottom: 24rpx;
+}
+
+.intro-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.intro-desc {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.intro-desc-muted {
+  font-size: 22rpx;
+  color: var(--ink-faint);
+}
+
+.key-status-card {
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.key-status-label {
+  font-size: 22rpx;
+  color: var(--ink-soft);
+}
+
+.key-status-value {
+  margin-top: 8rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 1rpx;
+}
+
+.key-clear-btn {
+  margin-top: 20rpx;
+}
+
+.input-card {
+  margin-bottom: 16rpx;
+}
+
+.key-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 72rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.save-btn {
+  margin-bottom: 24rpx;
+}
+
+.help-card {
+  background: var(--paper-deep);
+}
+
+.help-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 12rpx;
+}
+
+.help-step {
+  font-size: 24rpx;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
