@@ -1,7 +1,7 @@
 <view class="page theme-root" style="{{themeStyle}}">
   <view class="card shop-header">
     <view class="shop-header-title">皮肤商店</view>
-    <view class="shop-header-sub">用签到攒下的 TT Coin，给天天英语换一身新造型</view>
+    <view class="shop-header-sub">用签到攒下的 TT Coin，给纸上冒险换一身新造型</view>
     <view class="shop-header-coins">🪙 <text class="numeric">{{coins}}</text></view>
   </view>
 

@@ -1,5 +1,6 @@
 const { BADGE_TRACKS, TIER_NAMES, TIER_EMOJIS } = require('./badges');
 const { SKIN_CATALOG, DEFAULT_SKIN_ID } = require('./skins');
+const { getProviderById, DEFAULT_PROVIDER_ID } = require('./providers');
 const { dateStr } = require('./date');
 
 const VOCAB_KEY = 'tt_vocab_notebook';
@@ -8,7 +9,10 @@ const LEVEL_KEY = 'tt_level';
 const BADGE_UNLOCKS_KEY = 'tt_badge_unlocks'; // { [trackId]: { highestTier: number, tierDates: { [tierIndex]: ts } } }
 const OWNED_SKINS_KEY = 'tt_owned_skins';
 const EQUIPPED_SKIN_KEY = 'tt_equipped_skin';
-const API_KEY_STORAGE_KEY = 'tt_user_api_key'; // 用户自己的 DeepSeek key，只存在这台设备本地，不会跟别的用户共享
+const API_KEY_STORAGE_KEY = 'tt_user_api_key'; // 旧版单字符串 key，仅用于迁移，新代码不再直接写它
+const API_CONFIG_KEY = 'tt_user_api_config'; // { provider, apiKey, customBaseUrl, customModel }，只存在这台设备本地
+const STORY_SAVE_KEY = 'tt_story_save'; // 未完成冒险的存档，只有一个槽位（跟当前"只能同时玩一个故事"的设计对应）
+const FAVORITES_KEY = 'tt_favorites'; // 收藏的故事场景
 const DEFAULT_LEVEL = 'cet4';
 
 // 艾宾浩斯遗忘曲线的简化版复习间隔（单位：天）。第 0 天代表"新学的/答错的，马上要复习"。
@@ -23,7 +27,7 @@ const DEFAULT_STATS = {
   bestStreakDays: 0,
   reviewCount: 0,
   lastCheckinDate: '',
-  coins: 999, // TODO: 测试用初始余额，正式发布前改回 0
+  coins: 0,
 };
 
 function normalizeVocabItem(item) {
@@ -268,6 +272,54 @@ function getLatestUnlock() {
   return wx.getStorageSync('tt_latest_unlock') || null;
 }
 
+// 存档：每读完一个（非结局的）场景就自动存一次，覆盖上一份存档。
+// progress 形状：{ theme, level, historyLines, nodeId, scene, usedFallback, sessionWords, endStats }
+function saveStoryProgress(progress) {
+  wx.setStorageSync(STORY_SAVE_KEY, { ...progress, savedAt: Date.now() });
+}
+
+function getStoryProgress() {
+  return wx.getStorageSync(STORY_SAVE_KEY) || null;
+}
+
+function clearStoryProgress() {
+  wx.removeStorageSync(STORY_SAVE_KEY);
+}
+
+// 收藏夹：把读到的某个场景整段存下来，以后能回来重新看，跟"存档续读"是两回事
+// （存档是为了接着往下走剧情，收藏是纯粹想留住这段内容）。
+function getFavorites() {
+  return wx.getStorageSync(FAVORITES_KEY) || [];
+}
+
+// scene: { theme, level, text_en, hint_zh, vocab, mood }
+function addFavorite(scene) {
+  const list = getFavorites();
+  const id = `${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+  list.unshift({
+    id,
+    theme: scene.theme || '',
+    level: scene.level || '',
+    text_en: scene.text_en,
+    hint_zh: scene.hint_zh || '',
+    vocab: scene.vocab || [],
+    mood: scene.mood || 'forest',
+    savedAt: Date.now(),
+  });
+  wx.setStorageSync(FAVORITES_KEY, list);
+  return id;
+}
+
+function removeFavorite(id) {
+  const list = getFavorites().filter((item) => item.id !== id);
+  wx.setStorageSync(FAVORITES_KEY, list);
+}
+
+// 同一段文本只收藏一次：给"收藏/取消收藏"按钮判断当前场景收没收藏过。
+function findFavoriteByText(textEn) {
+  return getFavorites().find((item) => item.text_en === textEn) || null;
+}
+
 function getLevel() {
   return wx.getStorageSync(LEVEL_KEY) || DEFAULT_LEVEL;
 }
@@ -276,16 +328,49 @@ function setLevel(level) {
   wx.setStorageSync(LEVEL_KEY, level);
 }
 
-function getApiKey() {
-  return wx.getStorageSync(API_KEY_STORAGE_KEY) || '';
+// 用户自己的模型服务配置：选哪家服务商 + 自己的 key（自定义服务商还要填 baseUrl/model）。
+// 从旧版本"只存一个 DeepSeek key"的字段做一次性迁移，不会丢用户已经填过的 key。
+function getApiConfig() {
+  const stored = wx.getStorageSync(API_CONFIG_KEY);
+  if (stored) return stored;
+
+  const legacyKey = wx.getStorageSync(API_KEY_STORAGE_KEY);
+  if (legacyKey) {
+    const migrated = { provider: DEFAULT_PROVIDER_ID, apiKey: legacyKey, customBaseUrl: '', customModel: '' };
+    wx.setStorageSync(API_CONFIG_KEY, migrated);
+    wx.removeStorageSync(API_KEY_STORAGE_KEY);
+    return migrated;
+  }
+
+  return { provider: DEFAULT_PROVIDER_ID, apiKey: '', customBaseUrl: '', customModel: '' };
 }
 
-function setApiKey(key) {
-  wx.setStorageSync(API_KEY_STORAGE_KEY, (key || '').trim());
+function setApiConfig({ provider, apiKey, customBaseUrl, customModel }) {
+  wx.setStorageSync(API_CONFIG_KEY, {
+    provider: provider || DEFAULT_PROVIDER_ID,
+    apiKey: (apiKey || '').trim(),
+    customBaseUrl: (customBaseUrl || '').trim(),
+    customModel: (customModel || '').trim(),
+  });
 }
 
-function clearApiKey() {
+function clearApiConfig() {
+  wx.removeStorageSync(API_CONFIG_KEY);
   wx.removeStorageSync(API_KEY_STORAGE_KEY);
+}
+
+// 请求故事接口时真正要带上的三个字段：没填 key 就都给空字符串，
+// 后端看到空 key 会直接走离线故事，不会用到服务器自己的 key。
+function getApiRequestFields() {
+  const cfg = getApiConfig();
+  if (!cfg.apiKey) return { apiKey: '', baseUrl: '', model: '' };
+
+  if (cfg.provider === 'custom') {
+    return { apiKey: cfg.apiKey, baseUrl: cfg.customBaseUrl, model: cfg.customModel };
+  }
+
+  const provider = getProviderById(cfg.provider);
+  return { apiKey: cfg.apiKey, baseUrl: provider.baseUrl, model: provider.model };
 }
 
 function getOwnedSkinIds() {
@@ -352,9 +437,17 @@ module.exports = {
   hasCheckedInToday,
   getLevel,
   setLevel,
-  getApiKey,
-  setApiKey,
-  clearApiKey,
+  saveStoryProgress,
+  getStoryProgress,
+  clearStoryProgress,
+  getFavorites,
+  addFavorite,
+  removeFavorite,
+  findFavoriteByText,
+  getApiConfig,
+  setApiConfig,
+  clearApiConfig,
+  getApiRequestFields,
   getOwnedSkinIds,
   ownsSkin,
   getEquippedSkinId,

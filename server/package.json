@@ -2,7 +2,7 @@
   "name": "tt-eng-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Backend for TT-ENG (天天英语) WeChat mini program - generates AI adventure story scenes for English learning",
+  "description": "Backend for 纸上冒险 (Paper Adventure) WeChat mini program - generates AI interactive story scenes for English reading practice",
   "type": "commonjs",
   "main": "server.js",
   "scripts": {

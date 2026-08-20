@@ -21,6 +21,7 @@ const MOOD_GRADIENTS = {
 Page({
   data: {
     theme: '',
+    themeId: '',
     level: 'cet4',
     loading: true,
     errorMsg: '',
@@ -35,6 +36,8 @@ Page({
     endStats: { scenesRead: 0, newWords: 0 },
     nodeId: null,
     newBadges: [],
+    currentScene: null,
+    isFavorited: false,
     themeStyle: '',
   },
 
@@ -42,11 +45,19 @@ Page({
   sessionWordSet: null,
 
   onLoad(options) {
+    if (options.resume === '1') {
+      this.loadFromSave();
+      return;
+    }
+
     const theme = decodeURIComponent(options.theme || '一场意外的冒险');
     const level = decodeURIComponent(options.level || 'cet4');
+    const themeId = options.themeId ? decodeURIComponent(options.themeId) : '';
     this.sessionWordSet = new Set();
+    this.historyLines = [];
     this.setData({
       theme,
+      themeId,
       level,
       endStats: { scenesRead: 0, newWords: 0 },
       themeStyle: themeUtil.buildThemeStyle(storage.getEquippedSkinId()),
@@ -54,16 +65,61 @@ Page({
     this.fetchStart();
   },
 
+  // 从存档恢复：直接把上次保存的那个场景重新渲染出来，不重新请求、不重复计入统计数据
+  // （统计数据在第一次看到这个场景时就已经记过了）。
+  loadFromSave() {
+    const save = storage.getStoryProgress();
+    if (!save) {
+      wx.showToast({ title: '没找到存档，去开一段新的冒险吧', icon: 'none' });
+      wx.navigateBack();
+      return;
+    }
+
+    this.sessionWordSet = new Set(save.sessionWords || []);
+    this.historyLines = save.historyLines || [];
+
+    const scene = save.scene;
+    const paragraphs = buildRenderedScene(scene.text_en, scene.vocab);
+
+    this.setData({
+      theme: save.theme,
+      themeId: save.themeId || '',
+      level: save.level,
+      themeStyle: themeUtil.buildThemeStyle(storage.getEquippedSkinId()),
+      loading: false,
+      paragraphs,
+      hint_zh: scene.hint_zh || '',
+      showHint: false,
+      choices: scene.choices || [],
+      isEnding: false,
+      moodGradient: MOOD_GRADIENTS[scene.mood] || MOOD_GRADIENTS.forest,
+      usedFallback: !!save.usedFallback,
+      nodeId: save.nodeId,
+      endStats: save.endStats || { scenesRead: 0, newWords: 0 },
+      currentScene: scene,
+      isFavorited: !!storage.findFavoriteByText(scene.text_en),
+    });
+  },
+
   fetchStart() {
     this.setData({ loading: true, errorMsg: '' });
+    const { apiKey, baseUrl, model } = storage.getApiRequestFields();
     api
-      .startStory({ theme: this.data.theme, level: this.data.level, apiKey: storage.getApiKey() })
+      .startStory({
+        theme: this.data.theme,
+        themeId: this.data.themeId,
+        level: this.data.level,
+        apiKey,
+        apiBaseUrl: baseUrl,
+        apiModel: model,
+      })
       .then((res) => this.applyScene(res))
       .catch((err) => this.handleError(err));
   },
 
   fetchNext(choiceId, choiceText) {
     this.setData({ loading: true, errorMsg: '' });
+    const { apiKey, baseUrl, model } = storage.getApiRequestFields();
     api
       .nextStory({
         theme: this.data.theme,
@@ -72,7 +128,9 @@ Page({
         lastChoiceText: choiceText,
         nodeId: this.data.nodeId,
         choiceId,
-        apiKey: storage.getApiKey(),
+        apiKey,
+        apiBaseUrl: baseUrl,
+        apiModel: model,
       })
       .then((res) => this.applyScene(res))
       .catch((err) => this.handleError(err));
@@ -103,6 +161,8 @@ Page({
       usedFallback: !!res.used_fallback,
       nodeId: res.node_id,
       endStats,
+      currentScene: scene,
+      isFavorited: !!storage.findFavoriteByText(scene.text_en),
     });
 
     const wordCount = scene.text_en.trim().split(/\s+/).filter(Boolean).length;
@@ -111,9 +171,22 @@ Page({
     if (scene.is_ending) {
       const newBadges = storage.recordStoryCompleted();
       this.setData({ newBadges });
+      storage.clearStoryProgress();
     } else {
       const summary = scene.text_en.slice(0, 90).replace(/\s+/g, ' ');
       this.historyLines.push(`- ${summary}...`);
+
+      storage.saveStoryProgress({
+        theme: this.data.theme,
+        themeId: this.data.themeId,
+        level: this.data.level,
+        historyLines: this.historyLines,
+        nodeId: res.node_id,
+        scene,
+        usedFallback: !!res.used_fallback,
+        sessionWords: Array.from(this.sessionWordSet),
+        endStats,
+      });
     }
   },
 
@@ -132,6 +205,29 @@ Page({
 
   onToggleHint() {
     this.setData({ showHint: !this.data.showHint });
+  },
+
+  onToggleFavorite() {
+    const scene = this.data.currentScene;
+    if (!scene) return;
+
+    const existing = storage.findFavoriteByText(scene.text_en);
+    if (existing) {
+      storage.removeFavorite(existing.id);
+      this.setData({ isFavorited: false });
+      wx.showToast({ title: '已取消收藏', icon: 'none' });
+    } else {
+      storage.addFavorite({
+        theme: this.data.theme,
+        level: this.data.level,
+        text_en: scene.text_en,
+        hint_zh: scene.hint_zh,
+        vocab: scene.vocab,
+        mood: scene.mood,
+      });
+      this.setData({ isFavorited: true });
+      wx.showToast({ title: '已收藏这段故事', icon: 'none' });
+    }
   },
 
   onTapVocab(e) {
@@ -166,8 +262,9 @@ Page({
   },
 
   onRestart() {
+    const themeIdParam = this.data.themeId ? `&themeId=${encodeURIComponent(this.data.themeId)}` : '';
     wx.redirectTo({
-      url: `/pages/story/story?theme=${encodeURIComponent(this.data.theme)}&level=${encodeURIComponent(this.data.level)}`,
+      url: `/pages/story/story?theme=${encodeURIComponent(this.data.theme)}&level=${encodeURIComponent(this.data.level)}${themeIdParam}`,
     });
   },
 

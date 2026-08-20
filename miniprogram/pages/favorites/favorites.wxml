@@ -1,0 +1,57 @@
+<view class="page theme-root" style="{{themeStyle}}">
+  <view wx:if="{{favorites.length === 0}}" class="card empty-panel">
+    <view class="empty-icon">📌</view>
+    <view class="empty-title">还没有收藏任何故事</view>
+    <view class="empty-sub">读故事的时候点右上角的星星⭐，就能把喜欢的段落存到这里</view>
+  </view>
+
+  <view wx:for="{{favorites}}" wx:key="id" class="card fav-row" data-item="{{item}}" bindtap="onOpenFavorite">
+    <view class="fav-row-main">
+      <view class="fav-row-theme">{{item.theme}}</view>
+      <view class="fav-row-preview">{{item.preview}}</view>
+      <view class="fav-row-date">{{item.dateText}}</view>
+    </view>
+    <view class="fav-row-delete" data-id="{{item.id}}" catchtap="onRemove">🗑️</view>
+  </view>
+
+  <view wx:if="{{activeFavorite}}" class="fav-detail-mask" bindtap="onCloseFavorite">
+    <view class="card fav-detail-popup" catchtap="noop">
+      <view class="fav-detail-header">
+        <view class="fav-detail-theme">{{activeFavorite.theme}}</view>
+        <view class="fav-detail-date">{{activeFavorite.dateText}} 收藏</view>
+      </view>
+
+      <view class="fav-detail-text">
+        <view wx:for="{{activeParagraphs}}" wx:key="key" class="fav-paragraph">
+          <block wx:for="{{item.tokens}}" wx:for-item="token" wx:key="key">
+            <text
+              class="{{token.isVocab ? 'fav-vocab-word' : ''}}"
+              data-vocab="{{token.vocab}}"
+              bindtap="{{token.isVocab ? 'onTapVocab' : ''}}"
+            >{{token.text}}</text>
+          </block>
+        </view>
+      </view>
+
+      <view wx:if="{{activeFavorite.hint_zh}}" class="fav-detail-hint">{{activeFavorite.hint_zh}}</view>
+
+      <view class="fav-detail-actions">
+        <view class="btn-secondary fav-detail-btn" data-id="{{activeFavorite.id}}" bindtap="onRemove">🗑️ 删除</view>
+        <view class="btn-primary fav-detail-btn" bindtap="onCloseFavorite">好的</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeVocab}}" class="vocab-mask" bindtap="onCloseVocab">
+    <view class="vocab-popup card" catchtap="noop">
+      <view class="vocab-word-title">{{activeVocab.word}}</view>
+      <view class="vocab-phonetic">{{activeVocab.phonetic}}</view>
+      <view class="vocab-zh">{{activeVocab.zh}}</view>
+      <view class="vocab-example">"{{activeVocab.example}}"</view>
+      <view class="vocab-actions">
+        <view class="btn-secondary vocab-action-btn" bindtap="onPlayVocabAudio">🔊 发音</view>
+        <view class="btn-primary vocab-action-btn" bindtap="onCloseVocab">好的</view>
+      </view>
+    </view>
+  </view>
+</view>

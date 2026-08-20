@@ -1,0 +1,136 @@
+.page {
+  padding: 28rpx;
+  padding-bottom: 60rpx;
+}
+
+.empty-panel {
+  text-align: center;
+  padding: 64rpx 32rpx;
+  margin-top: 60rpx;
+}
+
+.empty-icon {
+  font-size: 60rpx;
+}
+
+.empty-title {
+  margin-top: 20rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.empty-sub {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.fav-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.fav-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.fav-row-theme {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--accent-deep);
+}
+
+.fav-row-preview {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.fav-row-date {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: var(--ink-faint);
+}
+
+.fav-row-delete {
+  font-size: 32rpx;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.fav-detail-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  z-index: 100;
+}
+
+.fav-detail-popup {
+  width: 100%;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx;
+  max-height: 1100rpx;
+  overflow-y: auto;
+}
+
+.fav-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 20rpx;
+}
+
+.fav-detail-theme {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.fav-detail-date {
+  font-size: 20rpx;
+  color: var(--ink-faint);
+}
+
+.fav-detail-text {
+  font-size: 28rpx;
+  line-height: 1.9;
+  color: var(--ink);
+}
+
+.fav-paragraph {
+  margin-bottom: 16rpx;
+}
+
+.fav-vocab-word {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 3rpx dashed var(--accent);
+}
+
+.fav-detail-hint {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid var(--border);
+  font-size: 24rpx;
+  color: var(--ink-soft);
+}
+
+.fav-detail-actions {
+  margin-top: 28rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+.fav-detail-btn {
+  flex: 1;
+}

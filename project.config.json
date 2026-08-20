@@ -1,5 +1,5 @@
 {
-  "description": "天天英语 TT-ENG 微信小程序项目配置",
+  "description": "纸上冒险 微信小程序项目配置",
   "packOptions": {
     "ignore": [],
     "include": []
@@ -22,6 +22,7 @@
     "disableUseStrict": false,
     "useCompilerPlugins": false,
     "condition": false,
+    "lazyCodeLoading": "requiredComponents",
     "babelSetting": {
       "ignore": [],
       "disablePlugins": [],
@@ -30,9 +31,11 @@
   },
   "compileType": "miniprogram",
   "libVersion": "trial",
-  "appid": "wx53557666574754eb",
+  "appid": "wx682590482852360d",
   "projectname": "tt-eng",
   "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
   "simulatorPluginLibVersion": {},
-  "editorSetting": {}
+  "editorSetting": {},
+  "isGameTourist": false
 }

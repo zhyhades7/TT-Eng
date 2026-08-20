@@ -1,15 +1,45 @@
 <view class="page theme-root" style="{{themeStyle}}">
   <view class="card intro-card">
     <view class="intro-title">🔑 我的 API Key</view>
-    <view class="intro-desc">填上你自己的 DeepSeek API Key，就能解锁「真实 AI 实时生成剧情」，每次故事都不一样。不填也没关系，会自动用内置的离线体验故事。</view>
+    <view class="intro-desc">选一家模型服务商，填上你自己的 API Key，就能解锁「真实 AI 实时生成剧情」，每次故事都不一样。不填也没关系，会自动用内置的离线体验故事。</view>
     <view class="intro-desc intro-desc-muted">Key 只存在你自己手机本地，不会上传到任何第三方，也不会被其他用户看到。</view>
   </view>
 
   <block wx:if="{{hasKey}}">
     <view class="card key-status-card">
-      <view class="key-status-label">当前已设置</view>
+      <view class="key-status-label">当前已设置（{{savedProviderName}}）</view>
       <view class="key-status-value numeric">{{maskedKey}}</view>
       <view class="btn-secondary key-clear-btn" bindtap="onClear">清除这个 Key</view>
+    </view>
+  </block>
+
+  <view class="section-title">选一家服务商</view>
+  <view class="provider-grid">
+    <view
+      wx:for="{{providers}}"
+      wx:key="id"
+      class="provider-item {{selectedProviderId === item.id ? 'provider-item-active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onSelectProvider"
+    >{{item.name}}</view>
+  </view>
+
+  <block wx:if="{{selectedProviderId === 'custom'}}">
+    <view class="card input-card">
+      <view class="input-label">Base URL</view>
+      <input
+        class="key-input"
+        placeholder="https://xxx.com/v1"
+        value="{{customBaseUrlInput}}"
+        bindinput="onCustomBaseUrlInput"
+      />
+      <view class="input-label input-label-spaced">Model</view>
+      <input
+        class="key-input"
+        placeholder="模型名称"
+        value="{{customModelInput}}"
+        bindinput="onCustomModelInput"
+      />
     </view>
   </block>
 
@@ -26,10 +56,11 @@
   <view class="btn-primary save-btn" bindtap="onSave">保存</view>
 
   <view class="card help-card">
-    <view class="help-title">还没有 Key？</view>
-    <view class="help-step">1. 打开浏览器，访问 platform.deepseek.com</view>
-    <view class="help-step">2. 注册账号（可以用手机号），完成实名</view>
-    <view class="help-step">3. 进「API keys」页面，创建一个新的 Key</view>
-    <view class="help-step">4. 充值几块钱就够用很久了，复制 Key 粘贴回这里</view>
+    <view class="help-title">还没有 {{selectedProvider.name}} 的 Key？</view>
+    <view wx:if="{{selectedProvider.signupHint}}" class="help-step">1. 打开浏览器，访问 {{selectedProvider.signupHint}}</view>
+    <view wx:if="{{selectedProvider.signupHint}}" class="help-step">2. 注册账号，完成实名认证</view>
+    <view wx:if="{{selectedProvider.signupHint}}" class="help-step">3. 进 API Key 管理页面，创建一个新的 Key</view>
+    <view wx:if="{{selectedProvider.signupHint}}" class="help-step">4. 充值几块钱就够用很久了，复制 Key 粘贴回这里</view>
+    <view wx:else class="help-step">自定义服务商：找你自己服务商的文档，确认它兼容 OpenAI 的 chat/completions 接口格式，把 Base URL、Model 名称和 Key 都填好即可。</view>
   </view>
 </view>

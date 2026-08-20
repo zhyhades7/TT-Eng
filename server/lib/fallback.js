@@ -1,10 +1,13 @@
-// 离线兜底剧情：没有配置 DEEPSEEK_API_KEY，或者 LLM 调用失败时使用。
+// 离线兜底剧情：请求没带用户自己的 API Key，或者 LLM 调用失败时使用。
 // 目的有两个：1) 保证游戏永远不会卡死；2) 让用户在没申请 API Key 之前也能把整个小程序跑通看效果。
-// 内置三个固定短篇（忽略传入的 level，难度统一对标高中-四六级 CEFR B1-B2）：
-//   lighthouse - 废弃灯塔 / 悬疑温情
-//   cyberpunk  - 赛博朋克 / 反乌托邦追寻
-//   mystery    - 悬疑解谜 / 校园都市传说
-// 根据 theme 文本里的关键词粗略挑一个故事；挑不中就用 lighthouse 兜底。
+// 内置五个固定短篇（忽略传入的 level，难度统一对标高中-四六级 CEFR B1-B2），跟首页五个预设主题一一对应：
+//   space      - 太空探险 / 星海信号
+//   forest     - 奇幻森林 / 回声橡树
+//   island     - 无人岛求生 / 废弃灯塔
+//   city       - 未来都市 / 赛博朋克追寻
+//   mystery    - 校园悬疑 / 解谜游戏
+// 首页传来 themeId 时直接精确匹配对应故事（不会再互相撞车）；只有"自定义"主题（没有 themeId 或
+// themeId 不在 STORY_SETS 里）才退回到关键词粗略匹配，匹配不中就用 island 兜底。
 // node_id 的格式是 "storyKey:localNodeId"，客户端原样传回即可让服务器知道走到哪个故事的哪一步。
 
 const LIGHTHOUSE_NODES = {
@@ -116,6 +119,230 @@ const LIGHTHOUSE_NODES = {
     choices: [],
     is_ending: true,
     mood: 'space',
+  },
+};
+
+const SPACE_NODES = {
+  start: {
+    text_en:
+      "Six months into your first deployment aboard the research station Aurora, you've grown used to the silence of deep space. Tonight, though, the silence breaks. A faint signal flickers across your console, pulsing in a pattern too steady to be random. Commander Reyes glances over your shoulder, frowning at the readout. 'That's not one of ours,' she says quietly. The signal seems to be drifting closer, coming from somewhere near the debris field just outside your scanning range.",
+    hint_zh: '你是空间站上的实习学员，午夜发现了一个来历不明的神秘信号。',
+    vocab: [
+      { word: 'flickers', phonetic: '/ˈflɪkərz/', zh: '闪烁', example: 'A faint signal flickers across your console' },
+      { word: 'steady', phonetic: '/ˈstedi/', zh: '稳定的', example: 'a pattern too steady to be random' },
+      { word: 'readout', phonetic: '/ˈriːdaʊt/', zh: '读数，显示', example: 'frowning at the readout' },
+      { word: 'debris', phonetic: '/dəˈbriː/', zh: '碎片', example: 'the debris field just outside your scanning range' },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Ask permission to launch a small probe toward the signal.', text_zh: '申请发射小型探测器靠近信号' },
+      { id: 'B', text_en: "Try to decode the signal's pattern first, from the safety of the station.", text_zh: '先在站内安全地尝试破译信号规律' },
+    ],
+    is_ending: false,
+    mood: 'space',
+    next: 's2',
+  },
+  s2: {
+    text_en:
+      "You spend the next hour working the problem, and slowly a pattern emerges: it isn't random noise, and it isn't a distress call either. It's numbers — a sequence repeating over and over, growing slightly longer each time, like something learning to speak. Commander Reyes authorizes a closer look. As the station's telescope zooms in, you catch your first glimpse of the source: a small, unfamiliar object tumbling slowly against the stars, its surface glinting with an odd, metallic sheen.",
+    hint_zh: '信号原来是一串不断变长的数字序列，指挥官批准你们靠近观察源头。',
+    vocab: [
+      { word: 'sequence', phonetic: '/ˈsiːkwəns/', zh: '序列', example: 'It\'s numbers — a sequence repeating over and over' },
+      { word: 'authorizes', phonetic: '/ˈɔːθəraɪzɪz/', zh: '批准，授权', example: 'Commander Reyes authorizes a closer look' },
+      { word: 'glimpse', phonetic: '/ɡlɪmps/', zh: '一瞥', example: 'you catch your first glimpse of the source' },
+      { word: 'tumbling', phonetic: '/ˈtʌmblɪŋ/', zh: '翻滚', example: 'a small, unfamiliar object tumbling slowly' },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Request permission to bring the object aboard for analysis.', text_zh: '申请把物体带回站内分析' },
+      { id: 'B', text_en: 'Suit up and examine it yourself in open space.', text_zh: '穿上太空服，亲自到舱外查看' },
+    ],
+    is_ending: false,
+    mood: 'space',
+    next: 'branch',
+  },
+  branch: {
+    text_en:
+      "The object drifts within range of the station's cargo arm, close enough now to study properly. Two paths open up in front of you. You could request a full analysis in the station's lab — slow, careful, by the book. Or you could suit up and examine it yourself out in open space, getting answers faster but leaving less room to be cautious.",
+    hint_zh: '神秘物体已经飘到货舱臂能够得到的范围，你必须选择带回实验室还是亲自出舱查看。',
+    vocab: [
+      { word: 'cargo', phonetic: '/ˈkɑːrɡoʊ/', zh: '货物', example: "the station's cargo arm" },
+      { word: 'analysis', phonetic: '/əˈnæləsɪs/', zh: '分析', example: 'a full analysis in the station\'s lab' },
+      { word: 'examine', phonetic: '/ɪɡˈzæmɪn/', zh: '检查，检验', example: 'examine it yourself out in open space' },
+      { word: 'cautious', phonetic: '/ˈkɔːʃəs/', zh: '谨慎的', example: 'leaving less room to be cautious' },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Bring it aboard the station for analysis.', text_zh: '把它带上站内进行分析' },
+      { id: 'B', text_en: 'Suit up and examine it yourself in open space.', text_zh: '穿上太空服亲自到舱外检查' },
+    ],
+    is_ending: false,
+    mood: 'space',
+    next_A: 'lab1',
+    next_B: 'space1',
+  },
+  lab1: {
+    text_en:
+      "The object is small enough to fit in the airlock, and the lab team works through the night to scan it layer by layer. What they find changes everything: beneath the metallic shell is something almost organic, a structure that pulses faintly in rhythm with the signal you first detected. It isn't a machine sending a message. It's alive, or it once was, and it has been drifting through the dark for a very long time, waiting for someone to listen.",
+    hint_zh: '实验室扫描发现,金属外壳下竟藏着有机结构,物体似乎曾经"活着"。',
+    vocab: [
+      { word: 'airlock', phonetic: '/ˈerlɑːk/', zh: '气闸舱', example: 'The object is small enough to fit in the airlock' },
+      { word: 'organic', phonetic: '/ɔːrˈɡænɪk/', zh: '有机的', example: 'something almost organic' },
+      { word: 'pulses', phonetic: '/ˈpʌlsɪz/', zh: '搏动', example: 'a structure that pulses faintly' },
+      { word: 'rhythm', phonetic: '/ˈrɪðəm/', zh: '节奏', example: 'in rhythm with the signal' },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Help the team log everything before reporting to Earth.', text_zh: '帮助团队记录一切,再向地球汇报' },
+      { id: 'B', text_en: 'Stay by its side and watch it a little longer.', text_zh: '留在它身边,再多观察一会儿' },
+    ],
+    is_ending: false,
+    mood: 'space',
+    next: 'end_lab',
+  },
+  space1: {
+    text_en:
+      "You clip your tether to the station and push off toward the object, your suit lights cutting a narrow path through the dark. Up close, it's stranger than the scans suggested — warm to the touch despite the cold of space, and etched with patterns that shift slightly whenever your light passes over them. For a moment, you swear you feel it respond, not with sound, but with a kind of pressure, like something reaching back.",
+    hint_zh: '你亲自出舱靠近物体,发现它温热而且表面花纹会随光线移动,像是在回应你。',
+    vocab: [
+      { word: 'tether', phonetic: '/ˈteðər/', zh: '系绳', example: 'You clip your tether to the station' },
+      { word: 'etched', phonetic: '/etʃt/', zh: '蚀刻的', example: 'etched with patterns' },
+      { word: 'shift', phonetic: '/ʃɪft/', zh: '移动，变化', example: 'patterns that shift slightly' },
+      { word: 'respond', phonetic: '/rɪˈspɑːnd/', zh: '回应', example: 'you feel it respond' },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Stay calm and let it finish whatever it is doing.', text_zh: '保持镇定,让它把动作做完' },
+      { id: 'B', text_en: 'Gently reach out and touch it back.', text_zh: '轻轻伸手回触它' },
+    ],
+    is_ending: false,
+    mood: 'space',
+    next: 'end_space',
+  },
+  end_lab: {
+    text_en:
+      "Over the following weeks, the station's scientists confirm what you suspected: it's a seed, of sorts, one launched long ago by a civilization that no longer exists in any form you'd recognize. It was never meant to reach anyone — only to keep drifting, keep signaling, in case someone, somewhere, was listening. You help the team log everything they can before sending word back to Earth. For the first time since you arrived at Aurora, the silence of deep space feels less empty.",
+    hint_zh: '科学家确认物体是一颗古老文明留下的"种子",故事在温暖的发现感中结束。',
+    vocab: [],
+    choices: [],
+    is_ending: true,
+    mood: 'space',
+  },
+  end_space: {
+    text_en:
+      "You don't have words for what happens next, only a feeling — warmth, and something like gratitude, passing briefly between you and the object before it goes still again. Back inside the station, you try to explain it to Commander Reyes, and she listens without interrupting, then nods slowly. 'Some things don't need decoding,' she says. 'You already understood.' You look back out at the stars, and for the first time, deep space doesn't feel quite so silent, or quite so far from home.",
+    hint_zh: '你与神秘物体之间传递了一种无法言说的温暖感受,故事在宁静中收尾。',
+    vocab: [],
+    choices: [],
+    is_ending: true,
+    mood: 'space',
+  },
+};
+
+const FOREST_NODES = {
+  start: {
+    text_en:
+      "You're eighteen, and you've hiked this trail a hundred times, but today the forest feels different — quieter, somehow, like it's holding its breath. Sunlight slips through the leaves in uneven patches, and the path ahead splits in a way you don't remember. As you pause to get your bearings, a low sound rolls through the trees, not quite wind, not quite a voice. It seems to be coming from somewhere deep in the woods, near the massive, ancient oak your grandmother always warned you to leave alone.",
+    hint_zh: '你在熟悉的树林里迷了路,一个低沉的声音从祖母警告过你别靠近的老橡树方向传来。',
+    vocab: [
+      { word: 'uneven', phonetic: '/ʌnˈiːvən/', zh: '不均匀的', example: 'in uneven patches' },
+      { word: 'bearings', phonetic: '/ˈberɪŋz/', zh: '方位，方向感', example: 'to get your bearings' },
+      { word: 'massive', phonetic: '/ˈmæsɪv/', zh: '巨大的', example: 'the massive, ancient oak' },
+      { word: 'ancient', phonetic: '/ˈeɪnʃənt/', zh: '古老的', example: 'the massive, ancient oak' },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Follow the sound toward the old oak.', text_zh: '循着声音走向那棵老橡树' },
+      { id: 'B', text_en: 'Stick to the familiar trail and ignore it.', text_zh: '继续走熟悉的小路,不去理会' },
+    ],
+    is_ending: false,
+    mood: 'forest',
+    next: 's2',
+  },
+  s2: {
+    text_en:
+      "Curiosity wins, and you leave the path behind, weaving between trees that seem to lean in closer the deeper you go. The forest grows unusually still — no birds, no rustling leaves, just your own footsteps and that low, steady hum. When you finally reach a small clearing, you stop short. The ancient oak stands at its center, its bark twisted into shapes almost like a face, and for a moment, you could swear one of its knots blinks.",
+    hint_zh: '你穿过异常安静的树林,来到老橡树所在的空地,树皮的纹路仿佛一张脸。',
+    vocab: [
+      { word: 'weaving', phonetic: '/ˈwiːvɪŋ/', zh: '穿梭', example: 'weaving between trees' },
+      { word: 'rustling', phonetic: '/ˈrʌslɪŋ/', zh: '沙沙作响', example: 'no rustling leaves' },
+      { word: 'clearing', phonetic: '/ˈklɪərɪŋ/', zh: '空地', example: 'you finally reach a small clearing' },
+      { word: 'twisted', phonetic: '/ˈtwɪstɪd/', zh: '扭曲的', example: 'its bark twisted into shapes' },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Step closer and speak to the oak.', text_zh: '走近一些,试着跟橡树说话' },
+      { id: 'B', text_en: 'Wait quietly to see what happens next.', text_zh: '安静等待,看看接下来会发生什么' },
+    ],
+    is_ending: false,
+    mood: 'forest',
+    next: 'branch',
+  },
+  branch: {
+    text_en:
+      "The oak's voice, when it finally speaks, is slow and creaking, like wood settling after a long winter. It tells you that something has gone missing from the forest — a spark of light that kept the smaller creatures safe through the dark months — and offers you a choice. You could search the hollow beneath its roots, where the light was last seen, or follow a trail of silver moss deeper into the woods, where something has clearly been dragging it away.",
+    hint_zh: '橡树开口说话,告诉你森林里丢失了一道守护光,你要在两条线索中选一条去找。',
+    vocab: [
+      { word: 'creaking', phonetic: '/ˈkriːkɪŋ/', zh: '嘎吱作响', example: 'slow and creaking' },
+      { word: 'hollow', phonetic: '/ˈhɑːloʊ/', zh: '树洞，空洞', example: 'the hollow beneath its roots' },
+      { word: 'roots', phonetic: '/ruːts/', zh: '根', example: 'beneath its roots' },
+      { word: 'dragging', phonetic: '/ˈdræɡɪŋ/', zh: '拖拽', example: 'something has clearly been dragging it away' },
+    ],
+    choices: [
+      { id: 'A', text_en: "Search the hollow beneath the oak's roots.", text_zh: '在橡树根部的树洞里寻找' },
+      { id: 'B', text_en: 'Follow the trail of silver moss deeper into the forest.', text_zh: '沿着银色苔藓的痕迹深入树林' },
+    ],
+    is_ending: false,
+    mood: 'forest',
+    next_A: 'hollow1',
+    next_B: 'moss1',
+  },
+  hollow1: {
+    text_en:
+      "You kneel at the base of the oak and reach into the hollow between its roots, half expecting your hand to meet nothing but dirt. Instead, your fingers close around something small and warm, pulsing faintly like a heartbeat. You lift it into the light: a tiny, glowing seed, dimmer than it should be, as though it's been fading slowly for a long time, forgotten in the dark.",
+    hint_zh: '你在树洞里摸到一颗微微发光的种子,它的光芒正在逐渐变暗。',
+    vocab: [
+      { word: 'kneel', phonetic: '/niːl/', zh: '跪下', example: 'You kneel at the base of the oak' },
+      { word: 'pulsing', phonetic: '/ˈpʌlsɪŋ/', zh: '搏动', example: 'pulsing faintly like a heartbeat' },
+      { word: 'dimmer', phonetic: '/ˈdɪmər/', zh: '更暗淡的', example: 'dimmer than it should be' },
+      { word: 'fading', phonetic: '/ˈfeɪdɪŋ/', zh: '逐渐消失', example: "it's been fading slowly" },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Carry the seed straight back to the oak.', text_zh: '立刻把种子带回橡树身边' },
+      { id: 'B', text_en: 'Cup it carefully and wait for it to grow brighter on its own.', text_zh: '小心捧着它,等它自己重新亮起来' },
+    ],
+    is_ending: false,
+    mood: 'forest',
+    next: 'end_hollow',
+  },
+  moss1: {
+    text_en:
+      "The silver moss leads you further than you expected, winding around roots and over fallen logs until it ends at the base of a narrow ravine. Curled at the bottom, half-hidden by leaves, is a small fox with fur that seems to shimmer faintly in the low light. It looks up at you, startled, one paw resting protectively over something small and glowing tucked beneath its body.",
+    hint_zh: '苔藓小径带你来到一处沟壑,一只小狐狸正用爪子小心护着一样发光的东西。',
+    vocab: [
+      { word: 'winding', phonetic: '/ˈwaɪndɪŋ/', zh: '蜿蜒', example: 'winding around roots' },
+      { word: 'ravine', phonetic: '/rəˈviːn/', zh: '沟壑', example: 'the base of a narrow ravine' },
+      { word: 'shimmer', phonetic: '/ˈʃɪmər/', zh: '闪烁微光', example: 'fur that seems to shimmer faintly' },
+      { word: 'protectively', phonetic: '/prəˈtektɪvli/', zh: '保护性地', example: 'resting protectively over something' },
+    ],
+    choices: [
+      { id: 'A', text_en: 'Sit quietly and wait for the fox to trust you.', text_zh: '安静坐下,等待狐狸放下戒备' },
+      { id: 'B', text_en: 'Slowly reach out to see what it is guarding.', text_zh: '慢慢伸手,看看它在护着什么' },
+    ],
+    is_ending: false,
+    mood: 'forest',
+    next: 'end_moss',
+  },
+  end_hollow: {
+    text_en:
+      "You carry the fading seed back to the oak, cupping it carefully in your hands. The moment it touches the old bark, warm light spreads slowly through the tree's roots, and the forest around you seems to exhale, birdsong returning in soft waves. The oak's voice, when it thanks you, sounds a little less tired than before. Walking home, you notice the woods don't feel strange anymore — just old, and quietly grateful.",
+    hint_zh: '你把种子送回橡树身边,森林重新恢复生机,故事在温暖的谢意中结束。',
+    vocab: [],
+    choices: [],
+    is_ending: true,
+    mood: 'forest',
+  },
+  end_moss: {
+    text_en:
+      "You don't take the light from the fox — not when it's looking at you like that, guarding it so carefully. Instead, you sit quietly at the edge of the ravine until the fox's guard relaxes, just enough to let you see: it wasn't stealing the light at all, only keeping it warm, sheltering something too fragile to survive alone. You leave them both undisturbed and make your way back through the trees, carrying nothing but the strange, quiet feeling that the forest trusted you with a secret.",
+    hint_zh: '你没有夺走小狐狸守护的光,反而理解了它的用心,故事在信任感中收尾。',
+    vocab: [],
+    choices: [],
+    is_ending: true,
+    mood: 'forest',
   },
 };
 
@@ -344,19 +571,35 @@ const MYSTERY_NODES = {
 };
 
 const STORY_SETS = {
-  lighthouse: LIGHTHOUSE_NODES,
-  cyberpunk: CYBERPUNK_NODES,
+  space: SPACE_NODES,
+  forest: FOREST_NODES,
+  island: LIGHTHOUSE_NODES,
+  city: CYBERPUNK_NODES,
   mystery: MYSTERY_NODES,
 };
 
-const CYBERPUNK_KEYWORDS = ['赛博', '朋克', '未来', '科技', '机器人', '太空', '数字', '虚拟', 'cyber', 'sci-fi', 'scifi', 'robot'];
-const MYSTERY_KEYWORDS = ['悬疑', '推理', '解谜', '侦探', '谜题', '谜', 'mystery', 'detective', 'puzzle'];
+const DEFAULT_STORY_KEY = 'island';
 
-function pickStoryKey(themeText) {
+// 只有自定义主题（没有 themeId，或者 themeId 不是上面五个已知 key）才会走关键词匹配。
+const KEYWORD_ROUTES = [
+  { key: 'mystery', words: ['悬疑', '推理', '解谜', '侦探', '谜题', '谜', 'mystery', 'detective', 'puzzle'] },
+  { key: 'city', words: ['赛博', '朋克', '未来', '科技', '机器人', '数字', '虚拟', 'cyber', 'sci-fi', 'scifi', 'robot'] },
+  { key: 'space', words: ['太空', '宇宙', '星际', '飞船', '外星', 'space', 'galaxy', 'astronaut', 'spaceship'] },
+  { key: 'forest', words: ['森林', '树林', '精灵', '自然', 'forest', 'jungle', 'elf', 'fairy'] },
+  { key: 'island', words: ['海岛', '荒岛', '孤岛', '求生', '沙漠', 'island', 'survival', 'castaway', 'desert'] },
+];
+
+function pickStoryKeyByKeyword(themeText) {
   const text = (themeText || '').toLowerCase();
-  if (CYBERPUNK_KEYWORDS.some((kw) => text.includes(kw.toLowerCase()))) return 'cyberpunk';
-  if (MYSTERY_KEYWORDS.some((kw) => text.includes(kw.toLowerCase()))) return 'mystery';
-  return 'lighthouse';
+  for (const route of KEYWORD_ROUTES) {
+    if (route.words.some((kw) => text.includes(kw.toLowerCase()))) return route.key;
+  }
+  return DEFAULT_STORY_KEY;
+}
+
+function pickStoryKey(themeId, themeText) {
+  if (themeId && STORY_SETS[themeId]) return themeId;
+  return pickStoryKeyByKeyword(themeText);
 }
 
 function pickNextLocalNodeId(nodes, currentLocalNodeId, choiceId) {
@@ -379,16 +622,16 @@ function toScenePayload(node) {
   };
 }
 
-function getFallbackScene({ isStart, currentNodeId, choiceId, theme }) {
+function getFallbackScene({ isStart, currentNodeId, choiceId, theme, themeId }) {
   if (isStart) {
-    const storyKey = pickStoryKey(theme);
+    const storyKey = pickStoryKey(themeId, theme);
     const nodes = STORY_SETS[storyKey];
     return { scene: toScenePayload(nodes.start), nodeId: `${storyKey}:start` };
   }
 
-  const [storyKey, localNodeId] = (currentNodeId || 'lighthouse:start').split(':');
-  const nodes = STORY_SETS[storyKey] || LIGHTHOUSE_NODES;
-  const resolvedStoryKey = STORY_SETS[storyKey] ? storyKey : 'lighthouse';
+  const [storyKey, localNodeId] = (currentNodeId || `${DEFAULT_STORY_KEY}:start`).split(':');
+  const nodes = STORY_SETS[storyKey] || STORY_SETS[DEFAULT_STORY_KEY];
+  const resolvedStoryKey = STORY_SETS[storyKey] ? storyKey : DEFAULT_STORY_KEY;
 
   const nextLocalId = pickNextLocalNodeId(nodes, localNodeId, choiceId);
   const node = nodes[nextLocalId] || nodes.start;

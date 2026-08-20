@@ -1,5 +1,6 @@
 const storage = require('../../utils/storage');
 const theme = require('../../utils/theme');
+const { PROVIDERS, DEFAULT_PROVIDER_ID, getProviderById } = require('../../utils/providers');
 
 function maskKey(key) {
   if (!key) return '';
@@ -9,23 +10,49 @@ function maskKey(key) {
 
 Page({
   data: {
+    providers: PROVIDERS,
+    selectedProviderId: DEFAULT_PROVIDER_ID,
+    selectedProvider: null,
+    inputValue: '',
+    customBaseUrlInput: '',
+    customModelInput: '',
     hasKey: false,
     maskedKey: '',
-    inputValue: '',
+    savedProviderName: '',
     themeStyle: '',
   },
 
   onShow() {
-    const key = storage.getApiKey();
+    const cfg = storage.getApiConfig();
+    const providerId = cfg.provider || DEFAULT_PROVIDER_ID;
+
     this.setData({
-      hasKey: !!key,
-      maskedKey: maskKey(key),
+      selectedProviderId: providerId,
+      selectedProvider: getProviderById(providerId),
+      hasKey: !!cfg.apiKey,
+      maskedKey: maskKey(cfg.apiKey),
+      savedProviderName: getProviderById(providerId).name,
+      customBaseUrlInput: cfg.customBaseUrl || '',
+      customModelInput: cfg.customModel || '',
       themeStyle: theme.buildThemeStyle(storage.getEquippedSkinId()),
     });
   },
 
+  onSelectProvider(e) {
+    const id = e.currentTarget.dataset.id;
+    this.setData({ selectedProviderId: id, selectedProvider: getProviderById(id) });
+  },
+
   onInput(e) {
     this.setData({ inputValue: e.detail.value });
+  },
+
+  onCustomBaseUrlInput(e) {
+    this.setData({ customBaseUrlInput: e.detail.value });
+  },
+
+  onCustomModelInput(e) {
+    this.setData({ customModelInput: e.detail.value });
   },
 
   onSave() {
@@ -34,11 +61,26 @@ Page({
       wx.showToast({ title: '先粘贴你的 API Key', icon: 'none' });
       return;
     }
-    storage.setApiKey(key);
+
+    if (this.data.selectedProviderId === 'custom') {
+      if (!this.data.customBaseUrlInput.trim() || !this.data.customModelInput.trim()) {
+        wx.showToast({ title: '自定义服务商要填 baseUrl 和 model', icon: 'none' });
+        return;
+      }
+    }
+
+    storage.setApiConfig({
+      provider: this.data.selectedProviderId,
+      apiKey: key,
+      customBaseUrl: this.data.customBaseUrlInput,
+      customModel: this.data.customModelInput,
+    });
+
     wx.showToast({ title: '已保存，AI 剧情生效啦', icon: 'none' });
     this.setData({
       hasKey: true,
       maskedKey: maskKey(key),
+      savedProviderName: this.data.selectedProvider.name,
       inputValue: '',
     });
   },
@@ -49,7 +91,7 @@ Page({
       content: '清除后会退回使用离线体验故事，确定吗？',
       success: (res) => {
         if (!res.confirm) return;
-        storage.clearApiKey();
+        storage.clearApiConfig();
         this.setData({ hasKey: false, maskedKey: '', inputValue: '' });
         wx.showToast({ title: '已清除', icon: 'none' });
       },

@@ -1,35 +1,39 @@
-// 后端地址。本地在微信开发者工具里调试时，需要在
-// "详情 -> 本地设置" 里勾选 "不校验合法域名、web-view（业务域名）、TLS 版本以及 HTTPS 证书"
-// 发布到真机之前，需要把后端部署到公网 HTTPS 地址，并在小程序后台配置为 request 合法域名。
-const BASE_URL = 'http://127.0.0.1:8787';
+// 走微信云开发的云函数，不再请求 Railway 上的公网地址。
+// 好处：小程序里不用配置服务器域名白名单，调用走微信自己的内网通道。
+// 云函数本身（cloudfunctions/story）逻辑跟以前 Railway 上的 server/ 完全一致，只是运行的位置换了。
 
-function request(path, data) {
+function callStoryFunction(action, data) {
   return new Promise((resolve, reject) => {
-    wx.request({
-      url: `${BASE_URL}${path}`,
-      method: 'POST',
-      data,
-      timeout: 35000,
+    wx.cloud.callFunction({
+      name: 'story',
+      data: { action, ...data },
       success: (res) => {
-        if (res.statusCode >= 200 && res.statusCode < 300 && res.data) {
-          resolve(res.data);
+        if (res.result && res.result.error) {
+          reject(new Error(res.result.error));
         } else {
-          reject(new Error(`请求失败：${res.statusCode}`));
+          resolve(res.result);
         }
       },
       fail: (err) => {
-        reject(new Error(err.errMsg || '网络请求失败，请检查后端服务是否已启动'));
+        reject(new Error(err.errMsg || '云函数调用失败，请检查云开发环境是否正常'));
       },
     });
   });
 }
 
-function startStory({ theme, level, apiKey }) {
-  return request('/api/story/start', { theme, level, api_key: apiKey });
+function startStory({ theme, themeId, level, apiKey, apiBaseUrl, apiModel }) {
+  return callStoryFunction('start', {
+    theme,
+    theme_id: themeId,
+    level,
+    api_key: apiKey,
+    api_base_url: apiBaseUrl,
+    api_model: apiModel,
+  });
 }
 
-function nextStory({ theme, level, historySummary, lastChoiceText, nodeId, choiceId, apiKey }) {
-  return request('/api/story/next', {
+function nextStory({ theme, level, historySummary, lastChoiceText, nodeId, choiceId, apiKey, apiBaseUrl, apiModel }) {
+  return callStoryFunction('next', {
     theme,
     level,
     history_summary: historySummary,
@@ -37,6 +41,8 @@ function nextStory({ theme, level, historySummary, lastChoiceText, nodeId, choic
     node_id: nodeId,
     choice_id: choiceId,
     api_key: apiKey,
+    api_base_url: apiBaseUrl,
+    api_model: apiModel,
   });
 }
 

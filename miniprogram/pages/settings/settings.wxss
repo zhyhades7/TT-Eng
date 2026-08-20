@@ -47,8 +47,44 @@
   margin-top: 20rpx;
 }
 
+.provider-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-bottom: 24rpx;
+}
+
+.provider-item {
+  box-sizing: border-box;
+  width: calc((100% - 28rpx) / 3);
+  text-align: center;
+  background: var(--paper);
+  border: 2rpx solid var(--border);
+  border-radius: 32rpx;
+  padding: 16rpx 0;
+  font-size: 24rpx;
+  color: var(--ink);
+}
+
+.provider-item-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
 .input-card {
   margin-bottom: 16rpx;
+}
+
+.input-label {
+  font-size: 22rpx;
+  color: var(--ink-soft);
+  margin-bottom: 8rpx;
+}
+
+.input-label-spaced {
+  margin-top: 20rpx;
 }
 
 .key-input {

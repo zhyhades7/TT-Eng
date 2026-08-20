@@ -1,7 +1,7 @@
 <view class="page theme-root" style="{{themeStyle}}">
   <view class="hero card">
-    <view class="hero-title">天天英语 TT-ENG</view>
-    <view class="hero-sub">在恰好比你高一点点的英语里，展开一场只属于你的冒险</view>
+    <view class="hero-title">纸上冒险</view>
+    <view class="hero-sub">在恰好读得懂又有点挑战的故事里，展开一场只属于你的纸上冒险</view>
   </view>
 
   <view class="passport-card passport-card-compact card">
@@ -23,6 +23,20 @@
       </view>
     </view>
   </view>
+
+  <block wx:if="{{savedStory}}">
+    <view class="card continue-card">
+      <view class="continue-icon">📖</view>
+      <view class="continue-info">
+        <view class="continue-title">继续上次的冒险</view>
+        <view class="continue-sub">{{savedStory.theme}} · {{savedStory.levelDisplay}} · 已读 {{savedStory.scenesRead}} 个场景</view>
+      </view>
+    </view>
+    <view class="continue-actions">
+      <view class="btn-secondary continue-action-btn" bindtap="onRegenerateStory">🔄 重新开始</view>
+      <view class="btn-primary continue-action-btn" bindtap="onContinueStory">▶️ 继续冒险</view>
+    </view>
+  </block>
 
   <view class="section-title">选一个难度</view>
   <view class="level-cat-row">
@@ -119,6 +133,15 @@
       <view class="stat-num numeric">{{badgeProgress.owned}}/{{badgeProgress.total}}</view>
       <view class="stat-label">勋章 →</view>
     </view>
+  </view>
+
+  <view class="shop-entry card" bindtap="onGoFavorites">
+    <view class="shop-entry-icon">📌</view>
+    <view class="shop-entry-text">
+      <view class="shop-entry-title">收藏夹</view>
+      <view class="shop-entry-sub">读到喜欢的段落随手存下来</view>
+    </view>
+    <view class="shop-entry-arrow">→</view>
   </view>
 
   <view class="shop-entry card" bindtap="onGoShop">

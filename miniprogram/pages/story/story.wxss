@@ -7,9 +7,21 @@
   color: #fff;
 }
 
+.mood-banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .mood-theme {
   font-size: 32rpx;
   font-weight: 700;
+}
+
+.favorite-btn {
+  font-size: 48rpx;
+  line-height: 1;
+  color: #fff;
 }
 
 .fallback-tag {
@@ -160,41 +172,6 @@
   width: 100%;
   border-radius: 32rpx 32rpx 0 0;
   padding: 40rpx 32rpx;
-}
-
-.vocab-word-title {
-  font-size: 40rpx;
-  font-weight: 700;
-  color: var(--accent-deep);
-}
-
-.vocab-phonetic {
-  margin-top: 8rpx;
-  font-size: 24rpx;
-  color: var(--ink-soft);
-}
-
-.vocab-zh {
-  margin-top: 14rpx;
-  font-size: 30rpx;
-  color: var(--ink);
-}
-
-.vocab-example {
-  margin-top: 14rpx;
-  font-size: 24rpx;
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
-
-.vocab-actions {
-  margin-top: 28rpx;
-  display: flex;
-  gap: 20rpx;
-}
-
-.vocab-action-btn {
-  flex: 1;
 }
 
 .vocab-note {

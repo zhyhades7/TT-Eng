@@ -3,6 +3,7 @@
     "pages/home/home",
     "pages/story/story",
     "pages/vocab/vocab",
+    "pages/favorites/favorites",
     "pages/review/review",
     "pages/flashcard/flashcard",
     "pages/spelling/spelling",
@@ -14,10 +15,11 @@
   "window": {
     "navigationBarBackgroundColor": "#8C5A3C",
     "navigationBarTextStyle": "white",
-    "navigationBarTitleText": "天天英语",
+    "navigationBarTitleText": "纸上冒险",
     "backgroundColor": "#F5EEDD",
     "backgroundTextStyle": "dark"
   },
   "sitemapLocation": "sitemap.json",
-  "style": "v2"
+  "style": "v2",
+  "cloud": true
 }

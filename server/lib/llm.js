@@ -12,16 +12,17 @@ function isValidScene(scene) {
   return true;
 }
 
-// 调用 OpenAI 兼容的 chat/completions 接口（默认指向 DeepSeek）。
-// userApiKey 优先：小程序端如果带了用户自己的 key 就用它（BYOK，每个人用自己的额度）；
-// 没带就退回服务器自己配置的 DEEPSEEK_API_KEY（如果有的话）。
-// 两个都没有，或者调用失败，返回 null，由调用方决定是否使用离线兜底内容。
-async function generateScene({ theme, level, isStart, historySummary, lastChoiceText, userApiKey }) {
-  const apiKey = (userApiKey || '').trim() || process.env.DEEPSEEK_API_KEY;
+// 调用 OpenAI 兼容的 chat/completions 接口。
+// 必须是调用方（小程序用户）自己的 key，没有就直接返回 null 走离线兜底——
+// 不会用服务器自己配置的 DEEPSEEK_API_KEY 兜底，避免公开上线后被陌生人白嫖开发者自己的额度。
+// baseUrl/model 由调用方指定（对应用户在设置页选的服务商），没指定就退回服务器配置的默认端点
+// （这两个只是接口地址，不是需要保护的密钥，退回默认没有安全问题）。
+async function generateScene({ theme, level, isStart, historySummary, lastChoiceText, userApiKey, userBaseUrl, userModel }) {
+  const apiKey = (userApiKey || '').trim();
   if (!apiKey) return null;
 
-  const baseUrl = process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com/v1';
-  const model = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
+  const baseUrl = (userBaseUrl || '').trim() || process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com/v1';
+  const model = (userModel || '').trim() || process.env.DEEPSEEK_MODEL || 'deepseek-chat';
 
   const systemPrompt = buildSystemPrompt(level);
   const userPrompt = buildUserPrompt({ theme, isStart, historySummary, lastChoiceText });

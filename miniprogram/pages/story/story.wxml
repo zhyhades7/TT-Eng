@@ -1,6 +1,9 @@
 <view class="page theme-root" style="{{themeStyle}}">
   <view class="mood-banner" style="background: {{moodGradient}}">
-    <view class="mood-theme">{{theme}}</view>
+    <view class="mood-banner-row">
+      <view class="mood-theme">{{theme}}</view>
+      <view wx:if="{{currentScene}}" class="favorite-btn" bindtap="onToggleFavorite">{{isFavorited ? '★' : '☆'}}</view>
+    </view>
     <view wx:if="{{usedFallback}}" class="fallback-tag">离线体验内容 · 配置 API Key 后开启真实 AI 剧情</view>
   </view>
 

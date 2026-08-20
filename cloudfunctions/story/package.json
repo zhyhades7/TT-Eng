@@ -1,0 +1,10 @@
+{
+  "name": "story",
+  "version": "1.0.0",
+  "description": "纸上冒险云函数：生成/推进 AI 互动故事，没有用户自己的 API Key 时走离线兜底故事",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "node-fetch": "^2.7.0"
+  }
+}

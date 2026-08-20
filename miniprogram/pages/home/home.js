@@ -6,7 +6,7 @@ const THEMES = [
   { id: 'mystery', label: '校园悬疑', emoji: '🔍' },
   { id: 'forest', label: '奇幻森林', emoji: '🌲' },
   { id: 'island', label: '无人岛求生', emoji: '🏝️' },
-  { id: 'city', label: '悬疑推理', emoji: '🕵️' },
+  { id: 'city', label: '未来都市', emoji: '🌆' },
   { id: 'custom', label: '自定义', emoji: '✏️' },
 ];
 
@@ -84,12 +84,14 @@ Page({
     latestUnlock: null,
     dueCount: 0,
     newBadges: [],
+    savedStory: null,
     themeStyle: '',
   },
 
   onShow() {
     const { ownedCount, totalCount } = storage.getBadgeStatus();
     const selectedLevel = storage.getLevel();
+    const save = storage.getStoryProgress();
 
     this.setData({
       stats: storage.getStats(),
@@ -102,6 +104,15 @@ Page({
       checkedInToday: storage.hasCheckedInToday(),
       badgeProgress: { owned: ownedCount, total: totalCount },
       latestUnlock: storage.getLatestUnlock(),
+      savedStory: save
+        ? {
+            theme: save.theme,
+            themeId: save.themeId,
+            level: save.level,
+            levelDisplay: resolveLevelDisplay(save.level),
+            scenesRead: (save.endStats && save.endStats.scenesRead) || 0,
+          }
+        : null,
       themeStyle: theme.buildThemeStyle(storage.getEquippedSkinId()),
     });
   },
@@ -171,6 +182,7 @@ Page({
   onStart() {
     const selected = THEMES.find((t) => t.id === this.data.selectedId);
     let themeText = selected ? selected.label : '一场意外的冒险';
+    const themeId = this.data.selectedId;
 
     if (this.data.selectedId === 'custom') {
       const custom = this.data.customTheme.trim();
@@ -181,13 +193,48 @@ Page({
       themeText = custom;
     }
 
+    if (this.data.savedStory) {
+      wx.showModal({
+        title: '有一段未完成的冒险',
+        content: `开始新的冒险会放弃「${this.data.savedStory.theme}」当前的进度，确定吗？`,
+        confirmText: '放弃并开始新的',
+        success: (res) => {
+          if (!res.confirm) return;
+          storage.clearStoryProgress();
+          this.goToStory(themeText, this.data.selectedLevel, themeId);
+        },
+      });
+      return;
+    }
+
+    this.goToStory(themeText, this.data.selectedLevel, themeId);
+  },
+
+  goToStory(themeText, level, themeId) {
+    const themeIdParam = themeId ? `&themeId=${encodeURIComponent(themeId)}` : '';
     wx.navigateTo({
-      url: `/pages/story/story?theme=${encodeURIComponent(themeText)}&level=${encodeURIComponent(this.data.selectedLevel)}`,
+      url: `/pages/story/story?theme=${encodeURIComponent(themeText)}&level=${encodeURIComponent(level)}${themeIdParam}`,
     });
+  },
+
+  onContinueStory() {
+    wx.navigateTo({ url: '/pages/story/story?resume=1' });
+  },
+
+  onRegenerateStory() {
+    const save = this.data.savedStory;
+    if (!save) return;
+    storage.clearStoryProgress();
+    this.setData({ savedStory: null });
+    this.goToStory(save.theme, save.level, save.themeId);
   },
 
   onGoVocab() {
     wx.navigateTo({ url: '/pages/vocab/vocab' });
+  },
+
+  onGoFavorites() {
+    wx.navigateTo({ url: '/pages/favorites/favorites' });
   },
 
   onGoHall() {
