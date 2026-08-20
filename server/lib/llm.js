@@ -13,12 +13,14 @@ function isValidScene(scene) {
 }
 
 // 调用 OpenAI 兼容的 chat/completions 接口。
-// 必须是调用方（小程序用户）自己的 key，没有就直接返回 null 走离线兜底——
-// 不会用服务器自己配置的 DEEPSEEK_API_KEY 兜底，避免公开上线后被陌生人白嫖开发者自己的额度。
+// 优先用调用方（小程序用户）自己的 key；这个 Railway 服务目前只给自己孩子用，还没有正式公开，
+// 所以这里保留服务器自己配置的 DEEPSEEK_API_KEY 作为兜底，避免孩子手机上万一没配 key 就突然只能看离线故事。
+// 注意：cloudfunctions/story/llm.js（准备公开审核用的云函数版本）没有这个兜底——正式上线给陌生人用之前，
+// 必须是严格 BYOK（不填自己的 key 就只能用离线体验版），不能让别人蹭开发者自己的 API 额度。
 // baseUrl/model 由调用方指定（对应用户在设置页选的服务商），没指定就退回服务器配置的默认端点
 // （这两个只是接口地址，不是需要保护的密钥，退回默认没有安全问题）。
 async function generateScene({ theme, level, isStart, historySummary, lastChoiceText, userApiKey, userBaseUrl, userModel }) {
-  const apiKey = (userApiKey || '').trim();
+  const apiKey = (userApiKey || '').trim() || process.env.DEEPSEEK_API_KEY;
   if (!apiKey) return null;
 
   const baseUrl = (userBaseUrl || '').trim() || process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com/v1';
