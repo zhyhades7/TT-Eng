@@ -281,6 +281,36 @@ page {
   text-align: center;
 }
 
+/* 自定义确认弹层：代替 wx.showModal（某些开发者工具灰度基础库下不渲染），
+   删除/清除/购买这类需要二次确认的操作统一走这个样式，跟 badge-reveal-popup 共用底座。 */
+.confirm-popup {
+  width: 600rpx;
+  text-align: left;
+}
+
+.confirm-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.confirm-desc {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.confirm-actions {
+  margin-top: 32rpx;
+  display: flex;
+  gap: 20rpx;
+}
+
+.confirm-btn {
+  flex: 1;
+}
+
 .badge-reveal-desc {
   margin-top: 6rpx;
   font-size: 22rpx;

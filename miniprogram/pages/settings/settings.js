@@ -20,6 +20,7 @@ Page({
     maskedKey: '',
     savedProviderName: '',
     themeStyle: '',
+    pendingClear: false,
   },
 
   onShow() {
@@ -86,15 +87,18 @@ Page({
   },
 
   onClear() {
-    wx.showModal({
-      title: '清除 API Key',
-      content: '清除后会退回使用离线体验故事，确定吗？',
-      success: (res) => {
-        if (!res.confirm) return;
-        storage.clearApiConfig();
-        this.setData({ hasKey: false, maskedKey: '', inputValue: '' });
-        wx.showToast({ title: '已清除', icon: 'none' });
-      },
-    });
+    this.setData({ pendingClear: true });
   },
+
+  onCancelClear() {
+    this.setData({ pendingClear: false });
+  },
+
+  onConfirmClear() {
+    storage.clearApiConfig();
+    this.setData({ hasKey: false, maskedKey: '', inputValue: '', pendingClear: false });
+    wx.showToast({ title: '已清除', icon: 'none' });
+  },
+
+  noop() {},
 });

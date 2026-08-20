@@ -33,7 +33,7 @@
       </view>
     </view>
     <view class="continue-actions">
-      <view class="btn-secondary continue-action-btn" bindtap="onRegenerateStory">🔄 重新开始</view>
+      <view class="btn-secondary continue-action-btn" bindtap="onRegenerateStory">🔄 重开「{{savedStory.theme}}」</view>
       <view class="btn-primary continue-action-btn" bindtap="onContinueStory">▶️ 继续冒险</view>
     </view>
   </block>
@@ -173,6 +173,17 @@
         </view>
       </view>
       <view class="btn-primary badge-reveal-btn" bindtap="onCloseBadge">收下</view>
+    </view>
+  </view>
+
+  <view wx:if="{{pendingStart}}" class="vocab-mask" bindtap="onCancelPendingStart">
+    <view class="card badge-reveal-popup badge-reveal-pop-in confirm-popup" catchtap="noop">
+      <view class="confirm-title">有一段未完成的冒险</view>
+      <view class="confirm-desc">开始新的冒险会放弃「{{savedStory.theme}}」当前的进度，确定吗？</view>
+      <view class="confirm-actions">
+        <view class="btn-secondary confirm-btn" bindtap="onCancelPendingStart">取消</view>
+        <view class="btn-primary confirm-btn" bindtap="onConfirmPendingStart">放弃并开始新的</view>
+      </view>
     </view>
   </view>
 </view>

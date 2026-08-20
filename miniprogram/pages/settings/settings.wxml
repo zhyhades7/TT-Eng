@@ -63,4 +63,15 @@
     <view wx:if="{{selectedProvider.signupHint}}" class="help-step">4. 充值几块钱就够用很久了，复制 Key 粘贴回这里</view>
     <view wx:else class="help-step">自定义服务商：找你自己服务商的文档，确认它兼容 OpenAI 的 chat/completions 接口格式，把 Base URL、Model 名称和 Key 都填好即可。</view>
   </view>
+
+  <view wx:if="{{pendingClear}}" class="vocab-mask" bindtap="onCancelClear">
+    <view class="card badge-reveal-popup badge-reveal-pop-in confirm-popup" catchtap="noop">
+      <view class="confirm-title">清除 API Key</view>
+      <view class="confirm-desc">清除后会退回使用离线体验故事，确定吗？</view>
+      <view class="confirm-actions">
+        <view class="btn-secondary confirm-btn" bindtap="onCancelClear">取消</view>
+        <view class="btn-primary confirm-btn" bindtap="onConfirmClear">清除</view>
+      </view>
+    </view>
+  </view>
 </view>

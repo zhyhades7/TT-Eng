@@ -86,6 +86,7 @@ Page({
     newBadges: [],
     savedStory: null,
     themeStyle: '',
+    pendingStart: null,
   },
 
   onShow() {
@@ -194,20 +195,23 @@ Page({
     }
 
     if (this.data.savedStory) {
-      wx.showModal({
-        title: '有一段未完成的冒险',
-        content: `开始新的冒险会放弃「${this.data.savedStory.theme}」当前的进度，确定吗？`,
-        confirmText: '放弃并开始新的',
-        success: (res) => {
-          if (!res.confirm) return;
-          storage.clearStoryProgress();
-          this.goToStory(themeText, this.data.selectedLevel, themeId);
-        },
-      });
+      this.setData({ pendingStart: { themeText, themeId } });
       return;
     }
 
     this.goToStory(themeText, this.data.selectedLevel, themeId);
+  },
+
+  onCancelPendingStart() {
+    this.setData({ pendingStart: null });
+  },
+
+  onConfirmPendingStart() {
+    const pending = this.data.pendingStart;
+    if (!pending) return;
+    storage.clearStoryProgress();
+    this.setData({ pendingStart: null, savedStory: null });
+    this.goToStory(pending.themeText, this.data.selectedLevel, pending.themeId);
   },
 
   goToStory(themeText, level, themeId) {

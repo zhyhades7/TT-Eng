@@ -1,0 +1,9 @@
+{
+  "name": "userdata",
+  "version": "1.0.0",
+  "description": "纸上冒险云函数：按微信 openid 同步用户数据（生词本/勋章/连续签到/皮肤/故事存档/收藏），不经过前端就能拿到可信 openid",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

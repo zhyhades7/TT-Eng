@@ -10,7 +10,10 @@
     "pages/fillblank/fillblank",
     "pages/hall/hall",
     "pages/shop/shop",
-    "pages/settings/settings"
+    "pages/settings/settings",
+    "pages/lyrictimer-import/lyrictimer-import",
+    "pages/lyrictimer-list/lyrictimer-list",
+    "pages/lyrictimer-detail/lyrictimer-detail"
   ],
   "window": {
     "navigationBarBackgroundColor": "#8C5A3C",

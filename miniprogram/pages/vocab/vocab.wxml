@@ -24,4 +24,15 @@
       <view class="icon-btn" data-word="{{item.word}}" bindtap="onDelete">🗑️</view>
     </view>
   </view>
+
+  <view wx:if="{{pendingDeleteWord}}" class="vocab-mask" bindtap="onCancelDelete">
+    <view class="card badge-reveal-popup badge-reveal-pop-in confirm-popup" catchtap="noop">
+      <view class="confirm-title">删除单词</view>
+      <view class="confirm-desc">确定要从词汇本删除 "{{pendingDeleteWord}}" 吗？</view>
+      <view class="confirm-actions">
+        <view class="btn-secondary confirm-btn" bindtap="onCancelDelete">取消</view>
+        <view class="btn-primary confirm-btn" bindtap="onConfirmDelete">删除</view>
+      </view>
+    </view>
+  </view>
 </view>

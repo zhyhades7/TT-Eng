@@ -7,6 +7,7 @@ Page({
     list: [],
     masteredCount: 0,
     themeStyle: '',
+    pendingDeleteWord: '',
   },
 
   onShow() {
@@ -25,16 +26,19 @@ Page({
 
   onDelete(e) {
     const word = e.currentTarget.dataset.word;
-    wx.showModal({
-      title: '删除单词',
-      content: `确定要从词汇本删除 "${word}" 吗？`,
-      success: (res) => {
-        if (res.confirm) {
-          storage.removeWord(word);
-          this.onShow();
-        }
-      },
-    });
+    this.setData({ pendingDeleteWord: word });
+  },
+
+  onCancelDelete() {
+    this.setData({ pendingDeleteWord: '' });
+  },
+
+  onConfirmDelete() {
+    const word = this.data.pendingDeleteWord;
+    if (!word) return;
+    storage.removeWord(word);
+    this.setData({ pendingDeleteWord: '' });
+    this.onShow();
   },
 
   onGoReview() {
@@ -44,4 +48,6 @@ Page({
     }
     wx.navigateTo({ url: '/pages/review/review' });
   },
+
+  noop() {},
 });

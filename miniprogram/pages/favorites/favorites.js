@@ -15,6 +15,7 @@ Page({
     activeParagraphs: [],
     activeVocab: null,
     themeStyle: '',
+    pendingRemoveId: null,
   },
 
   onShow() {
@@ -56,16 +57,19 @@ Page({
 
   onRemove(e) {
     const id = e.currentTarget.dataset.id;
-    wx.showModal({
-      title: '删除收藏',
-      content: '确定要删除这篇收藏吗？',
-      success: (res) => {
-        if (!res.confirm) return;
-        storage.removeFavorite(id);
-        this.setData({ activeFavorite: null });
-        this.onShow();
-      },
-    });
+    this.setData({ pendingRemoveId: id });
+  },
+
+  onCancelRemove() {
+    this.setData({ pendingRemoveId: null });
+  },
+
+  onConfirmRemove() {
+    const id = this.data.pendingRemoveId;
+    if (!id) return;
+    storage.removeFavorite(id);
+    this.setData({ activeFavorite: null, pendingRemoveId: null });
+    this.onShow();
   },
 
   noop() {},
