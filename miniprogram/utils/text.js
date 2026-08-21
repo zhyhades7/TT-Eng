@@ -17,6 +17,7 @@ function tokenizeParagraph(paragraph, vocabByWord) {
     return {
       key: `${idx}_${token}`,
       text: token,
+      isWord,
       isVocab: !!vocab,
       vocab: vocab || null,
     };

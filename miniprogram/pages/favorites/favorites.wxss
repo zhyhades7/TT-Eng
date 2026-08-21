@@ -117,6 +117,17 @@
   border-bottom: 3rpx dashed var(--accent);
 }
 
+.fav-plain-word {
+  border-bottom: 2rpx dotted var(--border);
+}
+
+.lookup-loading {
+  padding: 24rpx 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 26rpx;
+}
+
 .fav-detail-hint {
   margin-top: 16rpx;
   padding-top: 16rpx;

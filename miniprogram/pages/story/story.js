@@ -2,6 +2,7 @@ const api = require('../../utils/api');
 const storage = require('../../utils/storage');
 const audio = require('../../utils/audio');
 const themeUtil = require('../../utils/theme');
+const dictionary = require('../../utils/dictionary');
 const { buildRenderedScene } = require('../../utils/text');
 
 const MOOD_GRADIENTS = {
@@ -39,6 +40,8 @@ Page({
     currentScene: null,
     isFavorited: false,
     themeStyle: '',
+    lookupLoading: false,
+    lookupResult: null,
   },
 
   historyLines: [],
@@ -230,10 +233,52 @@ Page({
     }
   },
 
-  onTapVocab(e) {
-    const vocab = e.currentTarget.dataset.vocab;
-    if (!vocab) return;
-    this.setData({ activeVocab: vocab });
+  // 正文里点了一个词：命中 AI 精选生词表就用现成数据直接弹出；
+  // 普通词（没被标成生词，但孩子也不认识）现查一次免费词典接口。
+  onTapWord(e) {
+    const token = e.currentTarget.dataset.token;
+    if (!token) return;
+
+    if (token.isVocab) {
+      this.setData({ activeVocab: token.vocab });
+      return;
+    }
+    if (!token.isWord) return;
+    this.lookupPlainWord(token.text);
+  },
+
+  lookupPlainWord(word) {
+    this.setData({ lookupLoading: true, lookupResult: null });
+    dictionary
+      .lookupWord(word)
+      .then((result) => {
+        if (!result) {
+          this.setData({ lookupLoading: false });
+          wx.showToast({ title: '没查到这个词', icon: 'none' });
+          return;
+        }
+        this.setData({ lookupLoading: false, lookupResult: result });
+      })
+      .catch((err) => {
+        this.setData({ lookupLoading: false });
+        wx.showToast({ title: err.message || '查词失败', icon: 'none' });
+      });
+  },
+
+  onCloseLookup() {
+    this.setData({ lookupResult: null });
+  },
+
+  onPlayLookupAudio() {
+    if (this.data.lookupResult) audio.playWord(this.data.lookupResult.word);
+  },
+
+  onAddLookupToVocab() {
+    const result = this.data.lookupResult;
+    if (!result) return;
+    storage.addVocabWords([{ word: result.word, phonetic: '', zh: result.explain, example: '' }]);
+    wx.showToast({ title: '已加入词汇本', icon: 'none' });
+    this.setData({ lookupResult: null });
   },
 
   onCloseVocab() {

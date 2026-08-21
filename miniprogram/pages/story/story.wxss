@@ -82,6 +82,19 @@
   border-bottom: 3rpx dashed var(--accent);
 }
 
+/* 普通词（没被 AI 标成生词）也能点开查释义，样式故意做得很淡，
+   不跟 .vocab-word 抢视觉重点，只留一点点提示"这也是能点的"。 */
+.plain-word {
+  border-bottom: 2rpx dotted var(--border);
+}
+
+.lookup-loading {
+  padding: 24rpx 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 26rpx;
+}
+
 .hint-row {
   padding: 0 28rpx;
   display: flex;
