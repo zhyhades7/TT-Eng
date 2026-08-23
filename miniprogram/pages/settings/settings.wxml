@@ -43,6 +43,19 @@
     </view>
   </block>
 
+  <block wx:if="{{selectedProviderId === 'openrouter'}}">
+    <view class="card input-card">
+      <view class="input-label">Model（不填就用默认的 {{openrouterDefaultModel}}）</view>
+      <input
+        class="key-input"
+        placeholder="例如 anthropic/claude-3.5-haiku"
+        value="{{customModelInput}}"
+        bindinput="onCustomModelInput"
+      />
+      <view class="input-hint">完整模型列表去 openrouter.ai/models 看，把带斜杠的完整模型名复制过来填这里</view>
+    </view>
+  </block>
+
   <view class="section-title">{{hasKey ? '更换 Key' : '粘贴你的 Key'}}</view>
   <view class="card input-card">
     <input

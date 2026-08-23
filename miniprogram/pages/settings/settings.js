@@ -21,6 +21,7 @@ Page({
     savedProviderName: '',
     themeStyle: '',
     pendingClear: false,
+    openrouterDefaultModel: getProviderById('openrouter').model,
   },
 
   onShow() {
@@ -41,7 +42,13 @@ Page({
 
   onSelectProvider(e) {
     const id = e.currentTarget.dataset.id;
-    this.setData({ selectedProviderId: id, selectedProvider: getProviderById(id) });
+    // 切服务商时清空上一个服务商填的 baseUrl/model，避免串到新选的这家头上
+    this.setData({
+      selectedProviderId: id,
+      selectedProvider: getProviderById(id),
+      customBaseUrlInput: '',
+      customModelInput: '',
+    });
   },
 
   onInput(e) {

@@ -370,6 +370,10 @@ function getApiRequestFields() {
   }
 
   const provider = getProviderById(cfg.provider);
+  // OpenRouter 一家背后有几百个模型，允许在默认模型之外自己填一个具体的模型名覆盖掉
+  if (cfg.provider === 'openrouter' && cfg.customModel) {
+    return { apiKey: cfg.apiKey, baseUrl: provider.baseUrl, model: cfg.customModel };
+  }
   return { apiKey: cfg.apiKey, baseUrl: provider.baseUrl, model: provider.model };
 }
 

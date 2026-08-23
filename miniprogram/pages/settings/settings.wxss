@@ -87,6 +87,13 @@
   margin-top: 20rpx;
 }
 
+.input-hint {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
 .key-input {
   box-sizing: border-box;
   width: 100%;
