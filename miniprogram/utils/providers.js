@@ -31,6 +31,13 @@ const PROVIDERS = [
     signupHint: 'platform.moonshot.cn',
   },
   {
+    id: 'openrouter',
+    name: 'OpenRouter',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    model: 'openai/gpt-4o-mini',
+    signupHint: 'openrouter.ai',
+  },
+  {
     id: 'custom',
     name: '自定义',
     baseUrl: '',
